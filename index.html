@@ -1,1066 +1,303 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Booked Flow | AI Automation for Diagnostic Labs in India</title>
-<meta name="description" content="Booked Flow automates WhatsApp test booking, patient queries, home sample collection and technician coordination for diagnostic laboratories in India.">
-<meta name="theme-color" content="#eaf0f6">
-<link rel="canonical" href="https://bookedflow.net/">
-<meta property="og:title" content="Booked Flow | AI Automation for Diagnostic Labs">
-<meta property="og:description" content="Automate the repetitive work. Serve more patients. Run your lab more efficiently.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://bookedflow.net/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<script>document.documentElement.className+=" js"</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
-{"@type":"Organization","name":"Booked Flow","url":"https://bookedflow.net","email":"contact@bookedflow.net","telephone":"+919356992913","description":"AI automation for diagnostic laboratories in India."},
-{"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Can patients book tests through WhatsApp?","acceptedAnswer":{"@type":"Answer","text":"Yes. Patients message your lab on WhatsApp, and the assistant collects the tests, mode of collection, address and preferred time, then confirms the booking."}},
-{"@type":"Question","name":"Can you automate home sample collection coordination?","acceptedAnswer":{"@type":"Answer","text":"Yes. Requests are captured, service availability is checked, a slot is coordinated, the technician is notified and the patient receives a confirmation."}},
-{"@type":"Question","name":"Can you build custom workflows?","acceptedAnswer":{"@type":"Answer","text":"Yes. Workflows are designed around how your laboratory already operates."}}]}]}
-</script>
+<title>Booked Flow | The follow-up layer for Indian manufacturers & distributors</title>
+<meta name="description" content="Booked Flow follows up on quotations, overdue payments and missed inquiries so nothing slips through your team.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
---bg:#eaf0f6;--surface:#fff;--ink:#0b1a30;--body:#4b5b70;--muted:#7b8a9c;--line:#d9e2ec;--soft:#e3eaf2;
---acc:#0b6e8f;--acc-d:#07566f;--acc-l:#e6f2f6;--acc-xl:#eef6f9;--ok:#178a5c;--ok-l:#e5f5ed;--amber:#b7791f;--amber-l:#fbf1dd;
---wa:#25a65b;--chat:#eef2ee;
---r-s:10px;--r-m:16px;--r-l:24px;
---sh-1:0 1px 2px rgba(11,26,48,.04),0 4px 14px rgba(11,26,48,.04);
---sh-2:0 2px 4px rgba(11,26,48,.04),0 18px 48px rgba(11,26,48,.10);
---sh-3:0 4px 8px rgba(11,26,48,.05),0 40px 90px rgba(11,26,48,.16);
---head:Manrope,Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
---text:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
---nav:72px}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--nav) + 12px)}
-body{font-family:var(--text);color:var(--body);background:var(--bg);line-height:1.65;font-size:16px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
-.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.i.s{width:16px;height:16px}.i.f{fill:currentColor;stroke:none}
-.wrap{width:min(1200px,calc(100% - 48px));margin:0 auto}
-.sec{padding:120px 0}
-h1,h2,h3,h4{font-family:var(--head);color:var(--ink);font-weight:700}
-h2{font-size:clamp(30px,3.9vw,46px);line-height:1.08;letter-spacing:-.035em;text-wrap:balance}
-h3{letter-spacing:-.02em;line-height:1.3}
-.lead{font-size:18px;line-height:1.7;max-width:640px;margin-top:18px}
-.tag{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--acc);margin-bottom:18px}
-.tag:before{content:"";width:18px;height:2px;border-radius:2px;background:var(--acc)}
-.head{max-width:760px}.head.c{margin-inline:auto;text-align:center}.head.c .lead{margin-inline:auto}.head.c .tag{justify-content:center}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:12px;font-weight:600;font-size:15px;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s;white-space:nowrap}
-.btn-p{background:var(--ink);color:#fff;box-shadow:0 1px 2px rgba(11,26,48,.2),0 10px 24px rgba(11,26,48,.18)}
-.btn-p:hover{background:#142946;transform:translateY(-2px);box-shadow:0 1px 2px rgba(11,26,48,.2),0 16px 32px rgba(11,26,48,.22)}
-.btn-a{background:var(--acc);color:#fff;box-shadow:0 10px 24px rgba(11,110,143,.25)}
-.btn-a:hover{background:var(--acc-d);transform:translateY(-2px)}
-.btn-s{background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:var(--sh-1)}
-.btn-s:hover{border-color:#b9c8d6;transform:translateY(-2px)}
-.btn .i{transition:transform .2s}.btn:hover .i.go{transform:translateX(3px)}
-.link{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;color:var(--acc)}
-.link .i{transition:transform .2s}.link:hover .i{transform:translateX(4px)}
-
-/* nav */
-.nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav);padding-top:env(safe-area-inset-top,0px);background:rgba(234,240,246,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .25s,background .25s}
-.nav.sc{border-color:var(--line);background:rgba(255,255,255,.9)}
-.nav-in{height:var(--nav);display:flex;align-items:center;justify-content:space-between;gap:24px}
-.logo{display:flex;align-items:center;gap:11px;font-family:var(--head);font-weight:800;font-size:19px;letter-spacing:-.03em;color:var(--ink)}
-.logo-m{width:32px;height:32px;border-radius:9px;background:var(--ink);display:grid;place-items:center;color:#fff}
-.logo-m svg{width:18px;height:18px}
-.links{display:flex;gap:34px}
-.links a{font-size:14.5px;font-weight:500;color:var(--body);position:relative;padding:6px 0;transition:color .2s}
-.links a:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .25s}
-.links a:hover{color:var(--ink)}.links a:hover:after{transform:scaleX(1)}
-.nav-cta{display:flex;align-items:center;gap:10px}.nav-cta .btn{min-height:44px;padding:0 20px;font-size:14px}
-.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;position:relative}
-.burger span{position:absolute;left:13px;right:13px;height:2px;border-radius:2px;background:var(--ink);transition:.25s}
-.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:26px}
-.nav.open .burger span:nth-child(1){top:21px;transform:rotate(45deg)}
-.nav.open .burger span:nth-child(2){opacity:0}
-.nav.open .burger span:nth-child(3){top:21px;transform:rotate(-45deg)}
-.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:left}
-.menu{display:none}
-
+:root{color-scheme:dark;--bg:#07090d;--s1:#0e1218;--s2:#151a22;--ln:rgba(255,255,255,.09);--tx:#f3f1ec;--mu:#8e98a7;--ac:#ff6a3d;--am:#ffb347;--gr:#2bd48a;--rd:#ff5d5f;--g:linear-gradient(120deg,#ff6a3d,#ffb347);--sans:"Inter Tight",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--ser:"Instrument Serif",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.w{width:min(1180px,calc(100% - 40px));margin:0 auto}
+h1,h2,h3{font-family:var(--ser);font-weight:400;letter-spacing:-.02em;line-height:1.02}
+h2{font-size:clamp(38px,5.2vw,68px)}
+.gt{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eye{display:inline-flex;gap:10px;align-items:center;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--am);margin-bottom:18px}
+.eye:before{content:"";width:22px;height:1px;background:var(--am)}
+.lead{color:var(--mu);font-size:18.5px;max-width:560px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;font-weight:600;font-size:15px;background:var(--g);color:#1a0c05;transition:.3s;box-shadow:0 12px 40px rgba(255,106,61,.35)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 18px 50px rgba(255,106,61,.5)}
+.btn.o{background:rgba(255,255,255,.04);color:var(--tx);border:1px solid var(--ln);box-shadow:none;backdrop-filter:blur(10px)}
+.btn.o:hover{border-color:var(--am)}
+nav{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:50;width:min(1000px,calc(100% - 28px));height:60px;padding:0 10px 0 24px;display:flex;align-items:center;justify-content:space-between;border-radius:999px;background:rgba(14,18,24,.65);border:1px solid var(--ln);backdrop-filter:blur(18px)}
+.wm{font-family:var(--ser);font-size:24px}
+.nl{display:flex;gap:28px;font-size:14px;color:var(--mu)}.nl a:hover{color:var(--tx)}
+nav .btn{height:42px;padding:0 20px;font-size:14px;box-shadow:none}
+.pb{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--g);transform:scaleX(0);transform-origin:left;z-index:60}
 /* hero */
-.hero{padding:calc(var(--nav) + 64px) 0 40px;position:relative;overflow:hidden;background:radial-gradient(ellipse 60% 55% at 85% 10%,rgba(11,110,143,.12),transparent 70%),radial-gradient(ellipse 50% 45% at 0% 0%,rgba(255,255,255,.9),transparent 70%),linear-gradient(180deg,#e6eef6 0,var(--bg) 100%)}
-.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.55;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 70% 30%,#000,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 70% 30%,#000,transparent 75%)}
-.hero-g{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;box-shadow:var(--sh-1);font-size:13.5px;font-weight:500;color:var(--ink)}
-.pill b{background:var(--acc-l);color:var(--acc);padding:3px 10px;border-radius:999px;font-weight:600;font-size:12.5px}
-.hero h1{font-size:clamp(38px,5.2vw,66px);line-height:1.03;letter-spacing:-.045em;margin-top:26px;text-wrap:balance}
-.hero .sub{font-size:18.5px;line-height:1.7;margin-top:24px;max-width:560px}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.note{display:flex;gap:10px;align-items:flex-start;margin-top:26px;font-size:14px;color:var(--muted);max-width:480px}
-.note .i{color:var(--ok);margin-top:2px}
-
-.stage{position:relative;height:600px}
-.glow{position:absolute;inset:6% 4%;border-radius:40px;background:linear-gradient(160deg,#dcecf3,#f8fbfd 70%);border:1px solid var(--line)}
-.chat{position:absolute;left:0;top:30px;width:316px;border-radius:26px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh-3);overflow:hidden;z-index:2}
-.chat-h{display:flex;align-items:center;gap:11px;padding:14px 16px;border-bottom:1px solid var(--line)}
-.av{width:38px;height:38px;border-radius:50%;background:var(--acc-l);color:var(--acc);display:grid;place-items:center;flex:none}
-.chat-h b{display:block;font-size:14px;color:var(--ink);line-height:1.2}
-.chat-h small{font-size:12px;color:var(--ok);display:flex;align-items:center;gap:6px}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
-.chat-b{padding:16px 14px 18px;background:var(--chat);display:flex;flex-direction:column;gap:9px;min-height:392px}
-.b{max-width:84%;padding:9px 12px;border-radius:14px;font-size:13.5px;line-height:1.45;color:var(--ink);box-shadow:0 1px 1px rgba(11,26,48,.06)}
-.b.in{background:#fff;border-top-left-radius:4px;align-self:flex-start}
-.b.out{background:#d9f3e2;border-top-right-radius:4px;align-self:flex-end}
-.b time{display:block;text-align:right;font-size:10.5px;color:var(--muted);margin-top:3px}
-.hb{opacity:0;transform:translateY(8px);animation:pop .5s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--d)*1s + .5s)}
-@keyframes pop{to{opacity:1;transform:none}}
-.card-f{position:absolute;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh-2);padding:16px 18px;z-index:3}
-.bk{right:0;top:0;width:292px}
-.bk-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.bk-h b{font-size:13px;color:var(--ink)}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:600;background:var(--ok-l);color:var(--ok)}
-.chip.am{background:var(--amber-l);color:var(--amber)}.chip.bl{background:var(--acc-l);color:var(--acc)}
-.rows{display:grid;gap:9px}
-.row{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;padding-bottom:9px;border-bottom:1px dashed var(--line)}
-.row:last-child{border:0;padding-bottom:0}.row span{color:var(--muted)}.row b{color:var(--ink);font-weight:600;text-align:right}
-.tc{right:22px;top:300px;width:268px;display:flex;gap:13px;align-items:center}
-.tc .av{width:42px;height:42px;background:var(--ink);color:#fff;font-weight:700;font-size:14px;font-family:var(--head)}
-.tc b{font-size:13.5px;color:var(--ink);display:block;line-height:1.3}.tc small{font-size:12px;color:var(--muted)}
-.cf{right:60px;bottom:26px;display:flex;align-items:center;gap:11px;padding:12px 16px;font-size:13px;font-weight:600;color:var(--ink)}
-.cf .ck{width:26px;height:26px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center}
-.cf .ck .i{width:14px;height:14px;stroke-width:2.6}
-.pl{position:absolute;left:30px;bottom:18px;display:flex;gap:8px;z-index:3}
-.pl span{font-size:12px;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--body);box-shadow:var(--sh-1)}
-.fl{animation:fl 6s ease-in-out infinite}.fl2{animation:fl 7s ease-in-out infinite reverse}
-@keyframes fl{50%{transform:translateY(-6px)}}
-.bk.hb,.tc.hb,.cf.hb{animation:pop .6s cubic-bezier(.2,.8,.2,1) forwards,fl 6s ease-in-out 2.5s infinite}
-
-/* pipeline */
-.pipe{position:relative;margin-top:56px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh-1);padding:22px 26px;overflow-x:auto}
-.pipe ol{list-style:none;display:flex;align-items:center;min-width:900px}
-.pipe li{display:flex;align-items:center;flex:1}
-.pipe li:last-child{flex:none}
-.pn{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap}
-.pn span{width:34px;height:34px;border-radius:10px;background:var(--acc-xl);border:1px solid #cfe5ec;color:var(--acc);display:grid;place-items:center;flex:none}
-.pn.end span{background:var(--ok);border-color:var(--ok);color:#fff}
-.pc{flex:1;height:2px;margin:0 14px;background:repeating-linear-gradient(90deg,#c7d3de 0 6px,transparent 6px 11px);position:relative;min-width:18px}
-.pc:after{content:"";position:absolute;top:-2px;left:0;width:6px;height:6px;border-radius:50%;background:var(--acc);animation:run 3.2s linear infinite;animation-delay:calc(var(--k)*.45s)}
-@keyframes run{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 6px);opacity:0}}
-
-/* problem */
-.prob-g{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}
-.prob-l{position:sticky;top:120px}
-.plist{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.pi{padding:22px;border:1px solid var(--line);border-radius:var(--r-m);background:#fff;transition:border-color .2s,box-shadow .2s}
-.pi:hover{border-color:#c4d6e2;box-shadow:var(--sh-2)}
-.pi .i{color:var(--acc);margin-bottom:14px}
-.pi p{font-size:14.5px;line-height:1.55;color:var(--ink);font-weight:500}
-
-/* solutions */
-.sol{background:#f8fafc;border-block:1px solid var(--line)}
-.sol-g{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:64px}
-.scard{position:relative;display:flex;flex-direction:column;padding:34px;border:1px solid var(--line);border-radius:var(--r-l);background:var(--bg);transition:box-shadow .3s,transform .3s,background .3s;overflow:hidden}
-.scard:hover{background:#fff;box-shadow:var(--sh-2);transform:translateY(-4px)}
-.scard:before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(11,110,143,.07),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
-.scard:hover:before{opacity:1}
-.sn{font-family:var(--head);font-weight:800;font-size:13px;color:var(--acc);display:flex;align-items:center;gap:10px;margin-bottom:22px}
-.sn i{flex:1;height:1px;background:var(--line)}
-.scard h3{font-size:25px;letter-spacing:-.03em}
-.scard .tl{font-family:var(--head);font-weight:600;color:var(--ink);font-size:16px;margin-top:10px;line-height:1.4}
-.scard p{font-size:15px;margin-top:12px;line-height:1.7}
-.mini{margin:24px 0 26px;padding:16px;border-radius:14px;background:#fff;border:1px solid var(--line);flex:1;display:flex;flex-wrap:wrap;align-content:center;gap:8px}
-.scard:hover .mini{background:var(--bg)}
-.mc{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500;padding:6px 11px;border-radius:999px;background:var(--acc-xl);border:1px solid #d3e7ee;color:var(--ink)}
-.mc .i{width:14px;height:14px;color:var(--acc)}
-.ar{color:#b4c2cf;display:inline-flex;align-items:center}.ar .i{width:14px;height:14px}
-.mb{font-size:12.5px;padding:7px 11px;border-radius:12px;max-width:80%;color:var(--ink);line-height:1.4}
-.mb.in{background:var(--soft);border-top-left-radius:3px}.mb.out{background:#d9f3e2;border-top-right-radius:3px;margin-left:auto}
-.mini.col{flex-direction:column;align-items:stretch;gap:7px}
-
-/* how it works */
-.hiw-g{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:72px;position:relative}
-.hiw-line{position:absolute;top:27px;left:6%;right:6%;height:2px;background:var(--line);overflow:hidden}
-.hiw-line:after{content:"";position:absolute;inset:0;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform 2.4s cubic-bezier(.5,0,.2,1)}
-.hiw.in .hiw-line:after{transform:scaleX(1)}
-.hs{position:relative}
-.hs-n{width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-family:var(--head);font-weight:800;color:var(--muted);font-size:17px;position:relative;z-index:1;transition:all .4s;transition-delay:calc(var(--k)*.6s)}
-.hiw.in .hs-n{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 0 0 7px var(--acc-l)}
-.hs h3{font-size:20px;margin-top:24px}.hs p{margin-top:8px;font-size:15px;line-height:1.65;max-width:250px}
-
-/* demo */
-.demo{background:linear-gradient(180deg,#f8fafc 0,#e3eef4 100%);border-block:1px solid var(--line)}
-.demo-g{display:grid;grid-template-columns:400px 1fr;gap:40px;margin-top:64px;align-items:start;max-width:1040px;margin-inline:auto}
-.phone{background:#fff;border:1px solid var(--line);border-radius:30px;box-shadow:var(--sh-3);overflow:hidden}
-.phone .chat-b{height:420px;min-height:0;overflow-y:auto;scroll-behavior:smooth;padding:16px 14px}
-.phone .chat-b::-webkit-scrollbar{width:0}
-.typing{display:flex;gap:4px;padding:12px 14px;background:#fff;border-radius:14px;border-top-left-radius:4px;align-self:flex-start;width:56px}
-.typing i{width:6px;height:6px;border-radius:50%;background:#9aa9b8;animation:ty 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
-@keyframes ty{40%{transform:translateY(-4px);opacity:.5}}
-.msg{animation:pop .35s cubic-bezier(.2,.8,.2,1) both}
-.reply{padding:14px;border-top:1px solid var(--line);background:#fff;min-height:78px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.rb{flex:1;min-width:160px;text-align:left;padding:11px 16px;border-radius:999px;border:1.5px solid var(--acc);color:var(--acc);font-weight:600;font-size:14px;background:#fff;transition:.2s;position:relative}
-.rb:hover{background:var(--acc);color:#fff}
-.rb:not(:disabled){animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(11,110,143,.3)}70%,100%{box-shadow:0 0 0 10px rgba(11,110,143,0)}}
-.rb:disabled{opacity:.4;cursor:default;animation:none}
-.ap{font-size:13px;font-weight:600;color:var(--muted);padding:8px 10px;border-radius:8px}.ap:hover{color:var(--ink);background:var(--soft)}
-.sys{background:#fff;border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--sh-2);padding:28px}
-.sys-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line)}
-.sys-h b{font-family:var(--head);font-size:16px;color:var(--ink)}
-.live{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--muted)}
-.live.on{color:var(--ok)}.live.on .dot{animation:blink 1.4s infinite}.live .dot{background:#b7c3cf}.live.on .dot{background:var(--ok)}
-@keyframes blink{50%{opacity:.35}}
-.chk{list-style:none;display:grid;gap:4px;margin-top:14px}
-.chk li{display:flex;align-items:center;gap:13px;padding:10px 12px;border-radius:12px;font-size:14.5px;color:var(--muted);transition:background .4s,color .4s}
-.chk .ci{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:#fff;transition:all .35s;flex:none}
-.chk .ci .i{width:13px;height:13px;stroke-width:3;opacity:0;transform:scale(.4);transition:all .35s}
-.chk li.on{color:var(--ink);background:var(--ok-l);font-weight:500}
-.chk li.on .ci{background:var(--ok);border-color:var(--ok)}.chk li.on .ci .i{opacity:1;transform:none}
-.rec{margin-top:20px;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:16px 18px}
-.rec-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:13px;font-weight:600;color:var(--ink)}
-.rec .row{border-color:#dbe3ea}.rec .row b{transition:color .3s}.rec .row b.e{color:#a9b6c3;font-weight:500}
-.demo-cta{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:48px;text-align:center}
-.demo-cta small{font-size:13px;color:var(--muted)}
-
-/* before after */
-.ba-g{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:64px}
-.ba{border-radius:var(--r-l);padding:34px;border:1px solid var(--line);background:#fff}
-.ba.af{background:var(--acc-xl);border-color:#cfe5ec;box-shadow:var(--sh-2)}
-.ba-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:26px}
-.ba-h h3{font-size:19px}
-.ba ol{list-style:none;position:relative}
-.ba li{position:relative;display:flex;align-items:center;gap:14px;padding:0 0 22px 0;font-size:15px;color:var(--ink);font-weight:500;line-height:1.4}
-.ba li:last-child{padding-bottom:0}
-.ba li:before{content:"";position:absolute;left:13px;top:30px;bottom:-4px;width:2px;background:var(--line)}
-.ba li:last-child:before{display:none}
-.ba.af li:before{background:#c8dfe7}
-.bd{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;font-weight:700;font-family:var(--head);background:var(--soft);color:var(--muted);position:relative;z-index:1}
-.af .bd{background:var(--acc);color:#fff}
-.ba li em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--amber-l);color:var(--amber);white-space:nowrap}
-.af li em{background:var(--ok-l);color:var(--ok)}
-.js .ba li{opacity:0;transform:translateX(-10px);transition:opacity .5s,transform .5s;transition-delay:calc(var(--k)*.12s)}
-.js .ba-g.in li{opacity:1;transform:none}
-
-/* impact */
-.imp{background:#f8fafc;border-block:1px solid var(--line)}
-.imp-g{display:grid;grid-template-columns:repeat(3,1fr);margin-top:64px;border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden}
-.ic{padding:34px 32px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;transition:background .25s}
-.ic:nth-child(3n){border-right:0}.ic:nth-child(n+4){border-bottom:0}
-.ic:hover{background:var(--acc-xl)}
-.ic-i{width:46px;height:46px;border-radius:13px;background:var(--acc-l);color:var(--acc);display:grid;place-items:center;margin-bottom:22px}
-.ic h3{font-size:19px}.ic p{font-size:15px;margin-top:9px;line-height:1.65}
-
-/* custom */
-.cust-w{padding:0}
-.cust{background:var(--ink);color:#b9c6d6;border-radius:34px;padding:88px 64px;position:relative;overflow:hidden}
-.cust:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 0,#000,transparent 80%);mask-image:radial-gradient(ellipse 80% 70% at 50% 0,#000,transparent 80%)}
-.cust>*{position:relative}
-.cust h2{color:#fff}.cust .lead{color:#b9c6d6}.cust .tag{color:#7fd0e6}.cust .tag:before{background:#7fd0e6}
-.flow{display:grid;grid-template-columns:1.05fr auto 1fr auto 1.05fr;align-items:stretch;gap:0;margin-top:64px}
-.fb{border-radius:20px;padding:26px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
-.fb h4{color:#fff;font-size:15px;margin-bottom:16px;font-weight:700}
-.fb small{display:block;margin-top:16px;font-size:13px;color:#93a4b8}
-.old{display:flex;flex-direction:column;gap:9px}
-.old span{display:flex;align-items:center;gap:10px;font-size:13.5px;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.18);color:#c9d4e1}
-.old span .i{width:15px;height:15px;color:#e6a94f}
-.bf{background:#fff;border-color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-width:170px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
-.bf .logo-m{width:50px;height:50px;border-radius:14px}.bf .logo-m svg{width:26px;height:26px}
-.bf b{font-family:var(--head);color:var(--ink);font-size:17px}
-.bf p{font-size:13px;color:var(--body);line-height:1.5}
-.cn{display:flex;align-items:center;justify-content:center;width:56px;color:#5f7590}
-.cn:before{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,#4c6280 0 6px,transparent 6px 11px)}
-.cn .i{margin-left:-4px}
-.new{display:flex;flex-direction:column;gap:9px}
-.new span{display:flex;align-items:center;gap:10px;font-size:13.5px;padding:9px 12px;border-radius:10px;background:rgba(127,208,230,.1);border:1px solid rgba(127,208,230,.28);color:#fff}
-.new span .i{width:15px;height:15px;color:#7fd0e6}
-.new span.human{background:rgba(255,255,255,.04);border-style:dashed;border-color:rgba(255,255,255,.2);color:#c9d4e1}
-.ex{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:48px}
-.ex span{padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.16);color:#e3ebf4;font-size:14px;transition:.2s}
-.ex span:hover{background:#fff;color:var(--ink);border-color:#fff}
-.cust-cta{text-align:center;margin-top:44px}
-.cust .btn-p{background:#fff;color:var(--ink)}.cust .btn-p:hover{background:var(--acc-l)}
-
-/* who */
-.who-g{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:64px}
-.wc{padding:28px 24px;border:1px solid var(--line);border-radius:var(--r-m);background:#fff;transition:.25s}
-.wc:hover{transform:translateY(-4px);box-shadow:var(--sh-2);border-color:#c4d6e2}
-.wc .i{color:var(--acc);width:26px;height:26px;margin-bottom:34px}
-.wc h3{font-size:16.5px}
-
-/* why */
-.why{background:#f8fafc;border-block:1px solid var(--line)}
-.why-g{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:start}
-.wl{display:grid;gap:0}
-.wi{display:grid;grid-template-columns:48px 1fr;gap:20px;padding:28px 0;border-bottom:1px solid var(--line)}
-.wi:first-child{padding-top:0}.wi:last-child{border:0;padding-bottom:0}
-.wi .ic-i{margin:0;width:48px;height:48px}
-.wi h3{font-size:19px}.wi p{margin-top:6px;font-size:15.5px}
-
-/* trust */
-.trust-g{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;margin-top:56px}
-.tbox{border:1px solid var(--line);border-radius:var(--r-l);background:#fff;padding:36px}
-.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.tags span{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;padding:9px 15px;border-radius:12px;background:var(--acc-xl);border:1px solid #d3e7ee;color:var(--ink)}
-.tags .i{width:16px;height:16px;color:var(--acc)}
-.tbox p.t{font-size:16px;line-height:1.75}
-.fnd{display:flex;gap:20px;align-items:center}
-.fnd .av{width:68px;height:68px;border-radius:20px;background:var(--ink);color:#fff;font-family:var(--head);font-weight:800;font-size:22px;flex:none}
-.fnd b{font-family:var(--head);font-size:20px;color:var(--ink);display:block;line-height:1.2}.fnd small{font-size:13.5px;color:var(--muted)}
-.tbox .fp{margin-top:20px;font-size:15px;line-height:1.7}
-.ct{display:flex;flex-direction:column;gap:8px;margin-top:22px}
-.ct a{display:flex;align-items:center;gap:11px;font-size:14.5px;font-weight:500;color:var(--ink);padding:10px 14px;border:1px solid var(--line);border-radius:12px;transition:.2s}
-.ct a:hover{border-color:var(--acc);color:var(--acc)}.ct .i{color:var(--acc);width:18px;height:18px}
-/* testimonials: add <figure class="quote"> blocks inside .quotes when real testimonials are available */
-
-/* CTA */
-.cta{padding:0 0 120px}
-.cta-b{border-radius:34px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh-3);padding:88px 40px;text-align:center;position:relative;overflow:hidden}
-.cta-b:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--acc)}
-.cta-b h2{font-size:clamp(32px,4.6vw,56px);max-width:820px;margin-inline:auto;letter-spacing:-.04em}
-.cta-b p{max-width:620px;margin:22px auto 0;font-size:18px}
-.cta-a{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:38px}
-
-/* FAQ */
-.faq{max-width:820px;margin:56px auto 0}
-details{border-bottom:1px solid var(--line)}
-details:first-child{border-top:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 4px;font-family:var(--head);font-weight:700;font-size:17.5px;color:var(--ink);letter-spacing:-.015em;transition:color .2s}
-summary::-webkit-details-marker{display:none}
-summary:hover{color:var(--acc)}
-.pm{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none;position:relative;transition:.3s;background:#fff}
-.pm:before,.pm:after{content:"";position:absolute;width:11px;height:1.8px;background:currentColor;border-radius:2px;transition:.3s}
-.pm:after{transform:rotate(90deg)}
-details[open] .pm{background:var(--acc);border-color:var(--acc);color:#fff;transform:rotate(180deg)}
-details[open] .pm:after{transform:rotate(0)}
-details p{padding:0 56px 26px 4px;font-size:16px;line-height:1.75;animation:pop .35s ease both}
-
-/* footer */
-footer{background:#fff;border-top:1px solid var(--line);padding:64px 0 28px}
-.f-t{display:flex;justify-content:space-between;gap:48px;padding-bottom:48px}
-.f-b p{margin-top:14px;font-family:var(--head);font-weight:600;color:var(--ink);font-size:15px}
-.f-b small{display:block;margin-top:6px;font-size:14px;color:var(--muted);max-width:300px;line-height:1.6}
-.f-n{display:flex;gap:80px}
-.f-n h4{font-size:13.5px;margin-bottom:16px}
-.f-n a{display:block;font-size:14.5px;margin-bottom:11px;color:var(--body);transition:color .2s}.f-n a:hover{color:var(--acc)}
-.f-bt{display:flex;justify-content:space-between;gap:16px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
-.f-bt div{display:flex;gap:22px}
-.fab{display:flex;position:fixed;z-index:98;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(37,166,91,.45);transition:transform .2s,box-shadow .2s}
-.fab:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 14px 32px rgba(37,166,91,.55)}
-.fab .i{width:30px;height:30px}
-
-/* responsive */
-@media(max-width:1100px){
-.hero-g{grid-template-columns:1fr;gap:56px}
-.hero h1,.hero .sub{max-width:720px}
-.stage{max-width:600px;width:100%;margin:0 auto}
-.prob-g,.why-g{grid-template-columns:1fr;gap:48px}.prob-l{position:static}
-.flow{grid-template-columns:1fr;gap:0}
-.cn{width:auto;height:44px;flex-direction:column}.cn:before{width:2px;height:auto;flex:1;background:repeating-linear-gradient(180deg,#4c6280 0 6px,transparent 6px 11px)}.cn .i{margin:-4px 0 0;transform:rotate(90deg)}
-.who-g{grid-template-columns:repeat(3,1fr)}
-.cust{padding:72px 36px}
-.trust-g{grid-template-columns:1fr}
-}
-@media(max-width:900px){
-.links,.nav-cta .btn-s{display:none}
-.burger{display:block}
-.menu{display:block;position:fixed;top:var(--nav);left:0;right:0;background:rgba(255,255,255,.98);border-bottom:1px solid var(--line);box-shadow:var(--sh-2);padding:10px 24px 24px;transform:translateY(-12px);opacity:0;visibility:hidden;transition:.25s;z-index:99}
-.nav.open+.menu{transform:none;opacity:1;visibility:visible}
-.menu a:not(.btn){display:block;padding:15px 0;border-bottom:1px solid var(--line);font-weight:600;color:var(--ink);font-size:16.5px}
-.menu .btn{width:100%;margin-top:16px}
-.sec{padding:88px 0}
-.sol-g,.ba-g{grid-template-columns:1fr}
-.hiw-g{grid-template-columns:1fr 1fr;gap:44px 22px}.hiw-line{display:none}
-.imp-g{grid-template-columns:1fr 1fr}
-.ic,.ic:nth-child(3n){border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.ic:nth-child(2n){border-right:0}.ic:nth-child(n+5){border-bottom:0}
-.demo-g{grid-template-columns:1fr;max-width:460px}
-.who-g{grid-template-columns:repeat(2,1fr)}
-}
+.hero{position:relative;padding:170px 0 80px;overflow:hidden}
+.mesh{position:absolute;inset:0;background:radial-gradient(600px 500px at 80% 10%,rgba(255,106,61,.28),transparent 70%),radial-gradient(500px 400px at 10% 30%,rgba(43,212,138,.10),transparent 70%),radial-gradient(500px 400px at 50% 100%,rgba(255,179,71,.12),transparent 70%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:70px 70px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 60% 20%,#000,transparent 80%);mask-image:radial-gradient(ellipse 70% 60% at 60% 20%,#000,transparent 80%)}
+.hg{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:50px;align-items:center}
+.chip{display:inline-flex;gap:10px;align-items:center;padding:8px 16px;border-radius:999px;border:1px solid var(--ln);background:rgba(255,255,255,.04);font-size:13.5px;color:var(--mu)}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--gr);box-shadow:0 0 12px var(--gr);animation:bl 1.6s infinite}@keyframes bl{50%{opacity:.35}}
+h1{font-size:clamp(50px,7.4vw,100px);margin:26px 0 24px}
+.hc{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+.stage{position:relative;height:560px;perspective:1200px}
+.card{position:absolute;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid var(--ln);border-radius:24px;backdrop-filter:blur(16px);box-shadow:0 40px 80px rgba(0,0,0,.5);padding:22px;transition:transform .2s;animation:fl 7s ease-in-out infinite}
+@keyframes fl{50%{translate:0 -10px}}
+.c1{left:0;top:20px;width:330px}.c2{right:0;top:150px;width:300px;animation-delay:-2s}.c3{left:30px;bottom:10px;width:290px;animation-delay:-4s}
+.ch{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mu);margin-bottom:14px;letter-spacing:.06em;text-transform:uppercase}
+.big{font-family:var(--ser);font-size:44px;line-height:1}.big small{font-size:15px;font-family:var(--sans);color:var(--mu)}
+.ring{display:flex;gap:18px;align-items:center}
+.ring svg{width:96px;height:96px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ring .tr{stroke:rgba(255,255,255,.08)}.ring .fg{stroke:url(#gg);stroke-dasharray:264;stroke-dashoffset:264;animation:rg 2s .6s forwards}
+@keyframes rg{to{stroke-dashoffset:90}}
+.ln{display:flex;justify-content:space-between;font-size:13.5px;padding:9px 0;border-top:1px dashed var(--ln)}.ln b{font-weight:600}.red{color:var(--rd)}.grn{color:var(--gr)}
+.bub{padding:10px 13px;border-radius:14px;font-size:13.5px;max-width:88%;margin-bottom:8px;line-height:1.4}
+.bub.a{background:#164a37;border-top-left-radius:4px}.bub.b{background:#262d38;margin-left:auto;border-top-right-radius:4px}
+.tag2{display:inline-block;margin-top:6px;font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(255,106,61,.16);color:var(--am)}
+/* marquee */
+.mq{border-block:1px solid var(--ln);overflow:hidden;padding:22px 0;background:var(--s1)}
+.mt{display:flex;gap:56px;width:max-content;animation:mq 28s linear infinite;font-family:var(--ser);font-size:30px;color:#5d6877}
+.mt span:before{content:"✦";color:var(--ac);margin-right:56px;font-size:16px}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:120px 0;position:relative}
+.rv{opacity:0;transform:translateY(30px);transition:1s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+/* bento */
+.bn{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:60px}
+.bc{background:var(--s1);border:1px solid var(--ln);border-radius:28px;padding:32px;position:relative;overflow:hidden;transition:.4s}
+.bc:before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--x,50%) var(--y,0%),rgba(255,106,61,.13),transparent 60%);opacity:0;transition:.3s}
+.bc:hover{border-color:rgba(255,179,71,.4);transform:translateY(-4px)}.bc:hover:before{opacity:1}
+.bc>*{position:relative}
+.b1{grid-column:span 4}.b2{grid-column:span 2}.b3{grid-column:span 2}.b4{grid-column:span 4}
+.bc h3{font-size:34px;margin-bottom:10px}.bc p{color:var(--mu);font-size:15.5px;max-width:440px}
+.n{font-size:12.5px;font-weight:600;color:var(--am);letter-spacing:.14em;margin-bottom:16px}
+.fl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:26px}
+.fl span{padding:8px 14px;border-radius:999px;background:var(--s2);border:1px solid var(--ln);font-size:13px}
+.fl i{font-style:normal;color:var(--ac)}
+.bar{display:flex;height:14px;border-radius:99px;overflow:hidden;gap:3px;margin-top:28px}
+.bar i{display:block}
+.lg{display:flex;gap:16px;font-size:12.5px;color:var(--mu);margin-top:12px;flex-wrap:wrap}
+.tm{font-family:var(--ser);font-size:56px;color:var(--rd);margin-top:20px;line-height:1}
+/* lab */
+.lab{background:var(--s1);border-block:1px solid var(--ln)}
+.tabs{display:inline-flex;gap:6px;padding:6px;border-radius:999px;border:1px solid var(--ln);background:var(--bg);margin:40px 0 26px;flex-wrap:wrap}
+.tabs button{padding:11px 22px;border-radius:999px;font-weight:500;font-size:14.5px;color:var(--mu);transition:.25s}
+.tabs button.on{background:var(--g);color:#1a0c05}
+.stg{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.pn{background:var(--bg);border:1px solid var(--ln);border-radius:28px;padding:28px;min-height:480px}
+.pn h4{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:600;margin-bottom:18px}
+.chat{display:flex;flex-direction:column;gap:10px;height:360px;overflow-y:auto;scrollbar-width:none}.chat::-webkit-scrollbar{display:none}
+.m{max-width:84%;padding:11px 15px;border-radius:16px;font-size:14.5px;line-height:1.45;animation:in .4s both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.m.s{background:#164a37;border-top-left-radius:4px}.m.c{background:#262d38;align-self:flex-end;border-top-right-radius:4px}
+.sys{align-self:center;font-size:12.5px;color:var(--am);border:1px dashed rgba(255,179,71,.5);padding:6px 14px;border-radius:999px;animation:in .4s both;text-align:center}
+.steps{list-style:none;display:grid;gap:6px;margin-bottom:18px}
+.steps li{display:flex;align-items:center;gap:12px;font-size:14.5px;color:#5f6a79;padding:10px 12px;border-radius:12px;transition:.4s}
+.steps li:before{content:"";width:20px;height:20px;border-radius:50%;border:1.5px solid #333c49;flex:none;transition:.4s}
+.steps li.on{color:#fff;background:rgba(43,212,138,.1)}
+.steps li.on:before{background:var(--gr) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23062' stroke-width='3.5'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/70%;border-color:var(--gr)}
+.alert{border-radius:16px;padding:18px;background:rgba(255,93,95,.1);border:1px solid rgba(255,93,95,.4);font-size:14.5px;opacity:.2;transition:.5s}.alert.on{opacity:1}.alert b{display:block;margin-bottom:4px}
+.rp{margin-top:18px}.rp button{width:100%;padding:13px 18px;border-radius:999px;border:1.5px solid var(--ac);color:var(--am);font-weight:600;font-size:14px;text-align:left;animation:pu 2s infinite}
+@keyframes pu{0%{box-shadow:0 0 0 0 rgba(255,106,61,.35)}70%,100%{box-shadow:0 0 0 12px transparent}}
+.rp button:hover:not(:disabled){background:var(--ac);color:#fff}.rp button:disabled{opacity:.35;animation:none;cursor:default}
+.note{font-size:13px;color:#6c7685;margin-top:22px}
+/* calc */
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:56px}
+.in{}
+.ctl{background:var(--s1);border:1px solid var(--ln);border-radius:28px;padding:34px;display:grid;gap:26px;align-content:start}
+.ctl label{display:flex;justify-content:space-between;font-size:15px;margin-bottom:10px}.ctl label b{color:var(--am)}
+input[type=range]{width:100%;appearance:none;height:6px;border-radius:9px;background:var(--s2);outline:0}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border-radius:50%;background:var(--g);box-shadow:0 0 0 6px rgba(255,106,61,.2);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:var(--ac);cursor:pointer}
+.out{border-radius:28px;padding:38px;background:linear-gradient(160deg,#241109,#12161d 70%);border:1px solid rgba(255,106,61,.35);display:flex;flex-direction:column;justify-content:center}
+.out span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.out .big{font-size:clamp(54px,7vw,88px);margin:10px 0 6px}
+.out p{color:var(--mu);font-size:15px}.out hr{border:0;border-top:1px dashed var(--ln);margin:24px 0}
+/* owner */
+.ow{display:grid;grid-template-columns:1fr 380px;gap:80px;align-items:center}
+.ph{border-radius:40px;border:1px solid var(--ln);background:var(--s1);padding:14px;box-shadow:0 50px 100px rgba(0,0,0,.6);transform:rotate(2deg)}
+.ph>div{border-radius:28px;background:var(--bg);padding:22px}
+.ph h4{font-family:var(--ser);font-weight:400;font-size:25px;margin-bottom:12px}
+.ph .ln{font-size:14px}
+.att{margin-top:14px;padding:14px;border-radius:14px;background:rgba(255,93,95,.1);border:1px solid rgba(255,93,95,.35);font-size:13.5px;display:grid;gap:5px}
+/* how */
+.hw{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.hw div{padding:34px;border-radius:28px;background:var(--s1);border:1px solid var(--ln)}
+.hw i{font-style:normal;font-family:var(--ser);font-size:64px;line-height:1}
+.hw h3{font-size:28px;margin:14px 0 8px}.hw p{color:var(--mu);font-size:15.5px}
+.who{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}.who span{padding:12px 22px;border-radius:999px;border:1px solid var(--ln);background:var(--s1)}
+details{border-bottom:1px solid var(--ln);max-width:840px}
+summary{cursor:pointer;list-style:none;padding:24px 0;font-size:19px;font-weight:600;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:28px;color:var(--ac);transition:.3s}details[open] summary:after{transform:rotate(45deg)}
+details p{padding:0 40px 24px 0;color:var(--mu)}
+.cta{text-align:center;padding:140px 0;position:relative;overflow:hidden}
+.cta:before{content:"";position:absolute;left:50%;top:50%;width:900px;height:600px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,106,61,.3),transparent);}
+.cta .w{position:relative}.cta h2{font-size:clamp(42px,7vw,92px);max-width:960px;margin:0 auto}.cta .lead{margin:24px auto 38px}
+footer{border-top:1px solid var(--ln);padding:56px 0 28px;color:var(--mu);font-size:14.5px}
+.ft{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-bottom:34px}.ft .wm{color:var(--tx)}.ft a{display:block;margin-bottom:8px}.ft a:hover{color:var(--am)}
+.fb{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;padding-top:22px;border-top:1px solid var(--ln)}
+@media(max-width:960px){.nl{display:none}.hg,.stg,.cg,.ow,.hw{grid-template-columns:1fr}.stage{height:auto;display:grid;gap:14px}.card{position:relative;inset:auto;width:100%!important;animation:none}.bn{grid-template-columns:1fr}.b1,.b2,.b3,.b4{grid-column:auto}section{padding:80px 0}.hero{padding-top:130px}.ow{gap:40px}.pn{min-height:0}.ph{transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.ring .fg{stroke-dashoffset:90}}
+html,body{max-width:100%;overflow-x:clip}
+.bg{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);position:relative;flex:none}
+.bg i{position:absolute;left:14px;right:14px;height:2px;background:var(--tx);border-radius:2px;transition:.3s}
+.bg i:nth-child(1){top:17px}.bg i:nth-child(2){top:25px}
+nav.open .bg i:nth-child(1){top:21px;transform:rotate(45deg)}nav.open .bg i:nth-child(2){top:21px;transform:rotate(-45deg)}
+.mn{position:fixed;left:14px;right:14px;top:calc(84px + env(safe-area-inset-top,0px));z-index:49;padding:10px 24px 24px;border-radius:28px;background:rgba(14,18,24,.98);border:1px solid var(--ln);opacity:0;visibility:hidden;transform:translateY(-10px);transition:.3s}
+.mn.on{opacity:1;visibility:visible;transform:none}
+.mn a:not(.btn){display:block;padding:16px 0;border-bottom:1px solid var(--ln);font-size:18px}
+.mn .btn{width:100%;justify-content:center;margin-top:18px}
+.sk{position:fixed;z-index:48;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:none;justify-content:center;height:56px;transform:translateY(140%);transition:.4s}
+.sk.on{transform:none}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px}
+.ba>div{padding:34px;border-radius:28px;border:1px solid var(--ln);background:var(--s1)}
+.ba .af{border-color:rgba(43,212,138,.4);background:linear-gradient(160deg,rgba(43,212,138,.09),var(--s1))}
+.ba h3{font-size:30px;margin-bottom:16px}
+.ba ul{list-style:none}
+.ba li{display:flex;gap:12px;padding:12px 0;border-top:1px dashed var(--ln);font-size:15.5px;color:var(--mu)}
+.ba .af li{color:var(--tx)}
+.ba li:before{content:"✕";color:var(--rd);flex:none}.ba .af li:before{content:"✓";color:var(--gr)}
+input[type=range]{touch-action:pan-y;height:8px}input[type=range]::-webkit-slider-thumb{width:30px;height:30px}
+@media(hover:none){.bc:hover,.btn:hover{transform:none}}
+@media(max-width:960px){.bg{display:block}nav .btn{display:none}nav{padding:0 8px 0 22px}.sk{display:flex}footer{padding-bottom:104px}.ba{grid-template-columns:1fr}}
 @media(max-width:640px){
-:root{--nav:64px}
-.wrap{width:calc(100% - 32px)}
-.sec{padding:72px 0}
-.hero{padding-top:calc(var(--nav) + 40px)}
-.hero .sub,.lead{font-size:16.5px}
-.hero-cta .btn{width:100%}
-.stage{height:auto;display:flex;flex-direction:column;gap:14px}
-.glow{display:none}
-.chat,.card-f,.pl{position:relative;inset:auto;width:100%;right:auto;left:auto;top:auto;bottom:auto}
-.pl{flex-wrap:wrap}
-.fl,.fl2,.bk.hb,.tc.hb,.cf.hb{animation:pop .6s cubic-bezier(.2,.8,.2,1) forwards}
-.plist{grid-template-columns:1fr}
-.scard,.ba{padding:26px 22px}
-.imp-g{grid-template-columns:1fr}.ic,.ic:nth-child(n){border-right:0;border-bottom:1px solid var(--line)}.ic:last-child{border-bottom:0}
-.hiw-g{grid-template-columns:1fr}
-.cust{padding:56px 20px;border-radius:26px}
-.who-g{grid-template-columns:1fr}.wc .i{margin-bottom:18px}
-.sys{padding:20px}
-.cta-b{padding:60px 22px;border-radius:26px}.cta-a .btn,.demo-cta .btn,.cust-cta .btn{width:100%}
-summary{font-size:16px}details p{padding-right:4px}
-.f-t{flex-direction:column}.f-n{gap:44px}.f-bt{flex-direction:column}
-.pipe{padding:18px}
-.tbox{padding:26px 22px}
-.fab{display:flex;position:fixed;z-index:98;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:var(--wa);color:#fff;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(37,166,91,.45)}
-.fab .i{width:28px;height:28px}
+.w{width:calc(100% - 32px)}
+h1{font-size:clamp(42px,12.5vw,60px)}h2{font-size:clamp(34px,10vw,46px)}
+.lead{font-size:16.5px}
+section{padding:68px 0}.hero{padding:112px 0 56px}.cta{padding:90px 0}
+.bc{padding:24px;border-radius:22px}.bc h3{font-size:28px}.ba>div{padding:24px;border-radius:22px}
+.pn,.ctl,.out{padding:20px;border-radius:22px}.chat{height:300px}
+.tabs{display:grid;grid-template-columns:1fr;width:100%;border-radius:22px}.tabs button{padding:14px}
+.hc .btn{width:100%;justify-content:center}
+.card{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--s1);padding:18px}
+.mt{font-size:24px;gap:40px}.mt span:before{margin-right:40px}
+.hw div{padding:26px}.ph{max-width:360px;margin:0 auto}
+summary{font-size:17px}details p{padding-right:0}
 }
-@media(prefers-reduced-motion:reduce){
-*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-.hb{opacity:1;transform:none}.js .ba li{opacity:1;transform:none}.hiw .hiw-line:after{transform:scaleX(1)}
-.hiw .hs-n{background:var(--acc);border-color:var(--acc);color:#fff}
-}
-
-/* interactive hero chat */
-.chat{width:330px}
-.chat .chat-b{height:340px;min-height:0;overflow-y:auto;scroll-behavior:smooth;padding:16px 14px}
-.chat .chat-b::-webkit-scrollbar{width:0}
-.bk{width:270px}
-.bk .row b.e{color:#a9b6c3;font-weight:500;transition:color .3s}
-.tc{width:252px;right:14px;top:300px}
-.cf{right:70px;bottom:34px}
-.tc,.cf{opacity:.4;transform:translateY(6px);transition:opacity .5s,transform .5s}
-.tc.on,.cf.on{opacity:1;transform:none}
-@media(max-width:640px){
-.chat,.bk,.tc,.cf{width:100%}
-.tc,.cf{top:auto;right:auto;bottom:auto}
-.chat .chat-b{height:320px}
-}
-
-/* keep the floating WhatsApp button from covering the chat controls on phones */
-.fab{transition:transform .2s,box-shadow .2s,opacity .25s}
+.fab{position:fixed;z-index:47;right:22px;bottom:calc(22px + env(safe-area-inset-bottom,0px));width:62px;height:62px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 32px rgba(37,211,102,.45);transition:transform .3s,bottom .35s,opacity .3s}
+.fab svg{width:32px;height:32px;fill:#fff;position:relative}
+.fab:before{content:"";position:absolute;inset:0;border-radius:50%;background:#25d366;animation:wp 2.4s infinite}
+@keyframes wp{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.7);opacity:0}}
+.fab:hover{transform:translateY(-3px) scale(1.06)}
 .fab.hide{opacity:0;pointer-events:none;transform:scale(.8)}
-@media(max-width:640px){
-.reply{padding:12px 14px 14px}
-.rb{flex:1 1 100%}
-.ap{padding:12px 14px;margin:0 auto}
-}
-</style>
-</head>
+@media(max-width:960px){.fab{width:56px;height:56px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}.fab svg{width:29px;height:29px}.fab.up{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+</style></head>
 <body>
+<div class="pb" id="pb"></div>
+<nav><a href="#top" class="wm">Booked Flow</a><div class="nl"><a href="#solutions">Solutions</a><a href="#lab">Live demo</a><a href="#calc">Calculator</a><a href="#how">How it works</a><a href="#faq">FAQ</a></div>
+<a class="btn" href="https://wa.me/919356992913?text=Hi%20Booked%20Flow%2C%20I%27d%20like%20a%20demo%20for%20my%20business." target="_blank" rel="noopener">Book a demo</a><button class="bg" id="bg" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></nav>
+<div class="mn" id="mn"><a href="#solutions">Solutions</a><a href="#lab">Live demo</a><a href="#calc">Calculator</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a class="btn" href="https://wa.me/919356992913?text=Hi%20Booked%20Flow%2C%20I%27d%20like%20a%20demo%20for%20my%20business." target="_blank" rel="noopener">Book a demo</a></div>
+<a class="btn sk" id="sk" href="https://wa.me/919356992913?text=Hi%20Booked%20Flow%2C%20I%27d%20like%20a%20free%20follow-up%20audit." target="_blank" rel="noopener">Get a free follow-up audit</a>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="msg" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
-<symbol id="home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
-<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
-<symbol id="bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
-<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></symbol>
-<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
-<symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-<symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
-<symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
-<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
-<symbol id="layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
-<symbol id="flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/></symbol>
-<symbol id="building" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4"/></symbol>
-<symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
-<symbol id="table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></symbol>
-<symbol id="refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4M4 4v4h4M4 13a8 8 0 0 0 14.5 4M20 20v-4h-4"/></symbol>
-<symbol id="tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></symbol>
-<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5M12 17h.01"/></symbol>
-<symbol id="phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
-<symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></symbol>
-<symbol id="flow" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M6 9v3a3 3 0 0 0 3 3h6"/></symbol>
-<symbol id="route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></symbol>
-<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
-<symbol id="doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></symbol>
-<symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.5z"/></symbol>
-<symbol id="mark" viewBox="0 0 24 24"><path d="M5 5h7a3.5 3.5 0 0 1 0 7H5zM5 12h9a3.5 3.5 0 0 1 0 7H5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
-</svg>
+<header class="hero" id="top"><div class="mesh"></div><div class="grid"></div><div class="w hg">
+<div><span class="chip"><i></i>Follow-up automation for Indian manufacturers &amp; distributors</span>
+<h1>Your software knows. <span class="gt ser">Booked Flow acts.</span></h1>
+<p class="lead">The action layer on top of Tally and your existing tools. We follow up on quotations, chase overdue payments and catch missed inquiries, until the money is in.</p>
+<div class="hc"><a class="btn" href="#lab">Watch it work</a><a class="btn o" href="#calc">What is slipping?</a></div></div>
+<div class="stage" id="stage">
+<div class="card c1"><div class="ch"><span>Receivables</span><span class="grn">● live</span></div>
+<div class="ring"><svg viewBox="0 0 100 100"><defs><linearGradient id="gg"><stop offset="0" stop-color="#ff6a3d"/><stop offset="1" stop-color="#ffb347"/></linearGradient></defs><circle class="tr" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42"/></svg><div><div class="big">₹42.7L<small> outstanding</small></div><small class="red">₹8.2L overdue</small></div></div>
+<div class="ln"><span>ABC Industries</span><b class="red">₹4.8L · 5 days</b></div><div class="ln"><span>Sharma Traders</span><b>₹2.1L · due Fri</b></div></div>
+<div class="card c2"><div class="ch"><span>WhatsApp</span><span>Quotation #1042</span></div><div class="bub a">Following up on your quotation of ₹3.2L. Any questions?</div><div class="bub b">Can you do a better price on 500+ units?</div><span class="tag2">Needs discount → salesperson notified</span></div>
+<div class="card c3"><div class="ch"><span>Owner alert</span><span class="red">● 1 new</span></div><b>ABC Industries · ₹4.8L</b><p style="color:var(--mu);font-size:13.5px;margin-top:4px">Promised Friday. Payment not received. Escalation required.</p></div>
+</div></div></header>
 
-<header class="nav" id="nav">
-  <div class="wrap nav-in">
-    <a href="#top" class="logo" aria-label="Booked Flow home"><span class="logo-m"><svg><use href="#mark"/></svg></span>Booked Flow</a>
-    <nav class="links" aria-label="Primary">
-      <a href="#solutions">Solutions</a><a href="#how-it-works">How It Works</a><a href="#use-cases">Use Cases</a><a href="#why">Why Booked Flow</a><a href="#faq">FAQ</a>
-    </nav>
-    <div class="nav-cta">
-      <a class="btn btn-s" href="#how-it-works">See How It Works</a>
-      <a class="btn btn-p" href="https://wa.me/919356992913?text=Hi%20Booked%20Flow%2C%20I%27d%20like%20to%20book%20a%20demo%20for%20my%20diagnostic%20lab." target="_blank" rel="noopener">Book a Demo</a>
-      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-    </div>
-  </div>
-  <div class="prog" id="prog"></div>
-</header>
-<div class="menu" id="menu">
-  <a href="#solutions">Solutions</a><a href="#how-it-works">How It Works</a><a href="#use-cases">Use Cases</a><a href="#why">Why Booked Flow</a><a href="#faq">FAQ</a>
-  <a class="btn btn-p" href="https://wa.me/919356992913?text=Hi%20Booked%20Flow%2C%20I%27d%20like%20to%20book%20a%20demo%20for%20my%20diagnostic%20lab." target="_blank" rel="noopener">Book a Demo</a>
-  <a class="btn btn-s" href="#how-it-works">See How It Works</a>
-</div>
+<div class="mq"><div class="mt" id="mt"></div></div>
 
-<main id="top">
+<section id="solutions"><div class="w">
+<div class="rv"><span class="eye">What we build</span><h2>Your team doesn't forget. <span class="gt ser">They just get busy.</span></h2><p class="lead">Tally can show ₹38L outstanding across 47 customers. The gap is who calls, who follows up tomorrow and who remembers Friday.</p></div>
+<div class="bn rv">
+<div class="bc b1"><div class="n">01 · REVENUE</div><h3>Quotation follow-up</h3><p>Every quotation gets a timed follow-up. Replies are sorted into interested, needs discount, call Friday or lost.</p>
+<div class="fl"><span>Quotation sent</span><i>→</i><span>Wait 2 days</span><i>→</i><span>WhatsApp / email</span><i>→</i><span>Classify reply</span><i>→</i><span>Salesperson notified</span></div></div>
+<div class="bc b2"><div class="n">02 · CASH</div><h3>Receivables</h3><p>Reminders before, on and after the due date. Promise-to-pay dates tracked.</p>
+<div class="bar"><i style="width:48%;background:var(--gr)"></i><i style="width:28%;background:var(--am)"></i><i style="width:24%;background:var(--rd)"></i></div><div class="lg"><span>Current</span><span>Due</span><span>Overdue</span></div></div>
+<div class="bc b3"><div class="n">03 · SPEED</div><h3>Missed inquiries</h3><p>No reply in hours? Your team is alerted and the customer gets a holding response.</p><div class="tm" id="tm">5:12</div></div>
+<div class="bc b4"><div class="n">04 · CLARITY</div><h3>Owner's daily summary</h3><p>One evening message: quotations, orders, outstanding, overdue, and the few things that need attention tomorrow. No new dashboard to log into.</p>
+<div class="fl"><span>14 quotations · ₹8.4L</span><span>6 orders · ₹3.1L</span><span>₹8.2L overdue</span><span>3 inquiries unanswered</span></div></div>
+</div></div></section>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-g">
-      <div>
-        <span class="pill">Automation for diagnostic labs in India</span>
-        <h1>Automate the Work Behind Every Diagnostic Booking.</h1>
-        <p class="sub">AI-powered automation for diagnostic labs, from WhatsApp bookings and patient queries to home sample collection and technician coordination.</p>
-        <div class="hero-cta">
-          <a class="btn btn-p" href="https://wa.me/919356992913?text=Hi%20Booked%20Flow%2C%20I%27d%20like%20to%20book%20a%20demo%20for%20my%20diagnostic%20lab." target="_blank" rel="noopener">Book a Demo <svg class="i go s"><use href="#arrow"/></svg></a>
-          <a class="btn btn-s" href="#how-it-works">See How It Works</a>
-        </div>
-        <p class="note"><svg class="i s"><use href="#shield"/></svg>Built for diagnostic laboratories that want faster operations without adding more manual work.</p>
-      </div>
+<section style="padding-top:0"><div class="w"><div class="rv"><span class="eye">Before and after</span><h2>Same team. <span class="gt ser">Nothing slips.</span></h2></div>
+<div class="ba rv"><div><h3>Today</h3><ul><li>Quotation goes out. "I'll follow up later." Then it's forgotten.</li><li>Customer says "I'll pay Friday." Nobody remembers Friday.</li><li>An inquiry sits for 5 hours before anyone replies.</li><li>The owner asks what's pending and staff dig through Tally.</li></ul></div>
+<div class="af"><h3>With Booked Flow</h3><ul><li>Every quotation gets a timed follow-up and a sorted reply.</li><li>Every promise to pay becomes a task on the promised date.</li><li>Slow inquiries alert your team and get a holding reply.</li><li>The owner gets one evening message with what needs attention.</li></ul></div></div></div></section>
+<section class="lab" id="lab"><div class="w"><div class="rv"><span class="eye">Live simulation</span><h2>Pick a problem. <span class="gt ser">Watch it handled.</span></h2></div>
+<div class="tabs" id="tabs"><button class="on" data-k="q">Quotation follow-up</button><button data-k="r">Receivables</button><button data-k="i">Missed inquiry</button></div>
+<div class="stg"><div class="pn"><h4>Customer on WhatsApp</h4><div class="chat" id="chat"></div><div class="rp"><button id="next"></button></div></div>
+<div class="pn"><h4>Running in the background</h4><ul class="steps" id="steps"></ul><div class="alert" id="alert"></div></div></div>
+<p class="note">Illustrative simulation with sample data. Rules, wording and escalation are set around your business.</p></div></section>
 
-      <div class="stage" aria-label="Interactive WhatsApp booking simulation">
-        <div class="glow"></div>
-        <div class="chat">
-          <div class="chat-h"><div class="av"><svg class="i"><use href="#flask"/></svg></div><div><b>City Diagnostics</b><small><span class="dot"></span>Lab assistant online</small></div></div>
-          <div class="chat-b" id="hmsgs" aria-live="polite"></div>
-          <div class="reply" id="hreply"></div>
-        </div>
-        <div class="card-f bk">
-          <div class="bk-h"><b>Booking BF-2041</b><span class="chip am" id="h-stat">Draft</span></div>
-          <div class="rows">
-            <div class="row"><span>Patient</span><b class="e" id="h-name">Waiting</b></div>
-            <div class="row"><span>Tests</span><b class="e" id="h-tests">Waiting</b></div>
-            <div class="row"><span>Collection</span><b class="e" id="h-mode">Waiting</b></div>
-            <div class="row"><span>Location</span><b class="e" id="h-loc">Waiting</b></div>
-            <div class="row"><span>Slot</span><b class="e" id="h-slot">Waiting</b></div>
-          </div>
-        </div>
-        <div class="card-f tc" id="htc">
-          <div class="av" id="htca">RS</div>
-          <div><b id="htcn">Technician pending</b><small id="htcs">Assigned after confirmation</small></div>
-        </div>
-        <div class="card-f cf" id="hcf"><span class="ck"><svg class="i"><use href="#check"/></svg></span>Workflow completed</div>
-      </div>
-    </div>
+<section id="calc"><div class="w"><div class="rv"><span class="eye">Quick estimate</span><h2>What could a follow-up layer <span class="gt ser">be worth?</span></h2><p class="lead">Move the sliders to your numbers. This is a rough illustration, not a promise.</p></div>
+<div class="cg rv"><div class="ctl">
+<div><label>Quotations sent per month <b id="v1"></b></label><input type="range" id="s1" min="10" max="300" step="5" value="60"></div>
+<div><label>Average quotation value <b id="v2"></b></label><input type="range" id="s2" min="0.5" max="20" step="0.5" value="2"></div>
+<div><label>Extra quotations won from better follow-up <b id="v3"></b></label><input type="range" id="s3" min="1" max="10" step="1" value="3"></div>
+<div><label>Outstanding receivables <b id="v4"></b></label><input type="range" id="s4" min="5" max="200" step="5" value="40"></div></div>
+<div class="out"><span>Extra sales per year</span><div class="big gt" id="o1">₹0</div><p id="o2"></p><hr><span>Receivables to keep chased</span><div class="big gt" id="o3" style="font-size:48px">₹0</div><p>Overdue and due-soon amounts followed up consistently, not when someone has time.</p></div></div></div></section>
 
-    <div class="pipe" aria-label="How a patient request moves through the lab">
-      <ol>
-        <li><span class="pn"><span><svg class="i s"><use href="#user"/></svg></span>Patient</span><span class="pc" style="--k:0"></span></li>
-        <li><span class="pn"><span><svg class="i s"><use href="#msg"/></svg></span>WhatsApp</span><span class="pc" style="--k:1"></span></li>
-        <li><span class="pn"><span><svg class="i s"><use href="#bolt"/></svg></span>AI conversation</span><span class="pc" style="--k:2"></span></li>
-        <li><span class="pn"><span><svg class="i s"><use href="#route"/></svg></span>Booking, query or collection</span><span class="pc" style="--k:3"></span></li>
-        <li><span class="pn"><span><svg class="i s"><use href="#users"/></svg></span>Lab team</span><span class="pc" style="--k:4"></span></li>
-        <li><span class="pn"><span><svg class="i s"><use href="#flask"/></svg></span>Technician</span><span class="pc" style="--k:5"></span></li>
-        <li><span class="pn end"><span><svg class="i s"><use href="#check"/></svg></span>Completed</span></li>
-      </ol>
-    </div>
-  </div>
-</section>
+<section style="padding-top:0"><div class="w ow"><div class="rv"><span class="eye">Owner's view</span><h2>Know what needs <span class="gt ser">you.</span></h2><p class="lead">The owner doesn't need another dashboard. Each evening you see what came in, what's stuck and what to decide tomorrow.</p></div>
+<div class="ph rv"><div><h4>Today's summary</h4><div class="ln"><span>Quotations</span><b>14 · ₹8.4L</b></div><div class="ln"><span>New orders</span><b>6 · ₹3.1L</b></div><div class="ln"><span>Outstanding</span><b>₹42.7L</b></div><div class="ln"><span>Overdue</span><b class="red">₹8.2L</b></div><div class="ln"><span>Received</span><b class="grn">₹3.6L</b></div>
+<div class="att"><b>Needs attention</b><span>₹2.1L overdue · ABC</span><span>₹1.4L quote · silent 6 days</span><span>3 inquiries unanswered</span></div></div></div></div></section>
 
-<!-- PROBLEM -->
-<section class="sec" id="problem">
-  <div class="wrap prob-g">
-    <div class="prob-l">
-      <span class="tag">The everyday load</span>
-      <h2>Your Lab Doesn't Need More Manual Work.</h2>
-      <p class="lead">Patients ask the same questions every day. Technicians need the same details repeated. Staff retype the same information into more than one place. None of it is difficult, but all of it adds up.</p>
-    </div>
-    <div class="plist">
-      <div class="pi"><svg class="i"><use href="#msg"/></svg><p>Staff answer the same WhatsApp questions again and again.</p></div>
-      <div class="pi"><svg class="i"><use href="#clock"/></svg><p>Patients wait for a reply while the team is busy.</p></div>
-      <div class="pi"><svg class="i"><use href="#doc"/></svg><p>Booking details are collected by hand, one message at a time.</p></div>
-      <div class="pi"><svg class="i"><use href="#phone"/></svg><p>Home collections are coordinated through calls and messages.</p></div>
-      <div class="pi"><svg class="i"><use href="#bell"/></svg><p>Technicians need repeated updates to stay on track.</p></div>
-      <div class="pi"><svg class="i"><use href="#table"/></svg><p>The same information is entered into multiple systems.</p></div>
-      <div class="pi"><svg class="i"><use href="#refresh"/></svg><p>Follow-ups slip when nobody has time to chase them.</p></div>
-      <div class="pi"><svg class="i"><use href="#users"/></svg><p>Skilled people spend their day on administration.</p></div>
-    </div>
-  </div>
-</section>
+<section id="how" class="lab"><div class="w"><div class="rv"><span class="eye">How it works</span><h2>One workflow first. <span class="gt ser">Then more.</span></h2></div>
+<div class="hw rv"><div><i class="gt">1</i><h3>Pick the leak</h3><p>Quotations, receivables or inquiries. We start where money slips most.</p></div><div><i class="gt">2</i><h3>Connect what you use</h3><p>Tally, Excel, WhatsApp, email and CRM where available. Nothing is replaced.</p></div><div><i class="gt">3</i><h3>Follow-up runs itself</h3><p>Customers get reminders. You see replies, promises and escalations.</p></div></div>
+<div class="who rv"><span>Small manufacturers</span><span>Distributors</span><span>Wholesalers</span><span>Trading companies</span><span>Industrial suppliers</span></div></div></section>
 
-<!-- SOLUTIONS -->
-<section class="sec sol" id="solutions">
-  <div class="wrap">
-    <div class="head c">
-      <span class="tag">Solutions</span>
-      <h2>One Automation Layer for Your Lab Operations</h2>
-      <p class="lead">Four ways Booked Flow takes repetitive work off your team, starting with the workflow that costs you the most time.</p>
-    </div>
-    <div class="sol-g">
-      <article class="scard">
-        <div class="sn">01<i></i></div>
-        <h3>Home Sample Collection</h3>
-        <p class="tl">From patient request to technician coordination.</p>
-        <p>A patient asks for home collection. Their details are captured, availability is checked, a slot is selected, the technician is notified and the confirmation goes out. Your team stays updated throughout.</p>
-        <div class="mini">
-          <span class="mc"><svg class="i"><use href="#user"/></svg>Request</span><span class="ar"><svg class="i"><use href="#arrow"/></svg></span>
-          <span class="mc"><svg class="i"><use href="#doc"/></svg>Details</span><span class="ar"><svg class="i"><use href="#arrow"/></svg></span>
-          <span class="mc"><svg class="i"><use href="#pin"/></svg>Availability</span><span class="ar"><svg class="i"><use href="#arrow"/></svg></span>
-          <span class="mc"><svg class="i"><use href="#cal"/></svg>Slot</span><span class="ar"><svg class="i"><use href="#arrow"/></svg></span>
-          <span class="mc"><svg class="i"><use href="#bell"/></svg>Technician</span><span class="ar"><svg class="i"><use href="#arrow"/></svg></span>
-          <span class="mc"><svg class="i"><use href="#check"/></svg>Confirmation</span>
-        </div>
-        <a class="link" href="https://wa.me/919356992913?text=Hi%20Booked%20Flow%2C%20I%27d%20like%20to%20see%20Home%20Sample%20Collection%20automation%20for%20my%20lab." target="_blank" rel="noopener">Explore Home Collection <svg class="i s"><use href="#arrow"/></svg></a>
-      </article>
+<section id="faq"><div class="w"><h2 style="margin-bottom:40px">Straight answers.</h2>
+<details><summary>We already use Tally. Why this?</summary><p>Tally records who owes you and what you quoted. Booked Flow acts on it: reminders, replies, promise dates and escalations.</p></details>
+<details><summary>Does the customer talk to a bot?</summary><p>Messages follow rules you approve. Replies are classified and your team steps in wherever judgment is needed.</p></details>
+<details><summary>Can we control the tone?</summary><p>Yes. Wording and timing are set with you, from friendly to firm, so key relationships are handled your way.</p></details>
+<details><summary>Which tools can it connect to?</summary><p>Usually Tally, spreadsheets, WhatsApp, email and CRMs. We confirm what's possible with your setup before you commit.</p></details>
+<details><summary>Where do we start?</summary><p>With one workflow, typically quotation follow-up or receivables, then we expand.</p></details></div></section>
 
-      <article class="scard">
-        <div class="sn">02<i></i></div>
-        <h3>WhatsApp Booking</h3>
-        <p class="tl">Turn WhatsApp conversations into structured bookings.</p>
-        <p>Patients start a conversation the way they normally would. The assistant understands the request, asks for what is missing, handles the back and forth, and confirms the booking details.</p>
-        <div class="mini col">
-          <div class="mb out">I need a thyroid test this week.</div>
-          <div class="mb in">Sure. Would you like to visit the lab or book home collection?</div>
-          <div class="mb out">Home, Saturday morning.</div>
-        </div>
-        <a class="link" href="https://wa.me/919356992913?text=Hi%20Booked%20Flow%2C%20I%27d%20like%20to%20see%20WhatsApp%20test%20booking%20for%20my%20lab." target="_blank" rel="noopener">Explore WhatsApp Booking <svg class="i s"><use href="#arrow"/></svg></a>
-      </article>
+<div class="cta"><div class="w"><h2>How many quotes never got a <span class="gt ser">real</span> follow-up?</h2><p class="lead">Share your last month with us. We'll show what a follow-up layer would have caught.</p><a class="btn" href="https://wa.me/919356992913?text=Hi%20Booked%20Flow%2C%20I%27d%20like%20a%20free%20follow-up%20audit." target="_blank" rel="noopener">Get a free follow-up audit</a></div></div>
 
-      <article class="scard">
-        <div class="sn">03<i></i></div>
-        <h3>WhatsApp Queries</h3>
-        <p class="tl">Answer repetitive patient questions automatically.</p>
-        <p>The questions your front desk hears all day get instant, consistent answers, and anything that needs a person is passed to your team.</p>
-        <div class="mini">
-          <span class="mc"><svg class="i"><use href="#tag"/></svg>Test prices</span>
-          <span class="mc"><svg class="i"><use href="#check"/></svg>Availability</span>
-          <span class="mc"><svg class="i"><use href="#home"/></svg>Home collection</span>
-          <span class="mc"><svg class="i"><use href="#doc"/></svg>Preparation</span>
-          <span class="mc"><svg class="i"><use href="#help"/></svg>Common FAQs</span>
-          <span class="mc"><svg class="i"><use href="#building"/></svg>Lab information</span>
-        </div>
-        <a class="link" href="https://wa.me/919356992913?text=Hi%20Booked%20Flow%2C%20I%27d%20like%20to%20see%20WhatsApp%20patient%20query%20automation%20for%20my%20lab." target="_blank" rel="noopener">Explore Patient Queries <svg class="i s"><use href="#arrow"/></svg></a>
-      </article>
+<footer><div class="w"><div class="ft"><div><div class="wm">Booked Flow</div><p style="margin-top:10px;max-width:300px">Follow-up automation for Indian manufacturers and distributors.</p><p style="margin-top:12px;color:var(--tx)">Founder: Sushant Jadhao</p></div><div><a href="mailto:contact@bookedflow.net">contact@bookedflow.net</a><a href="tel:+919356992913">+91 93569 92913</a><a href="https://wa.me/919356992913" target="_blank" rel="noopener">WhatsApp</a></div></div><div class="fb"><span>&copy; 2026 Booked Flow. All rights reserved.</span><span>bookedflow.net</span></div></div></footer>
 
-      <article class="scard">
-        <div class="sn">04<i></i></div>
-        <h3>Custom Automation</h3>
-        <p class="tl">If your team repeats it, we can probably automate it.</p>
-        <p>We build custom workflows around each laboratory's existing processes, connected to the tools your team already works in.</p>
-        <div class="mini">
-          <span class="mc"><svg class="i"><use href="#bell"/></svg>Notifications</span>
-          <span class="mc"><svg class="i"><use href="#refresh"/></svg>Follow-ups</span>
-          <span class="mc"><svg class="i"><use href="#table"/></svg>Data entry</span>
-          <span class="mc"><svg class="i"><use href="#users"/></svg>Staff coordination</span>
-          <span class="mc"><svg class="i"><use href="#link"/></svg>CRM updates</span>
-          <span class="mc"><svg class="i"><use href="#layers"/></svg>Internal workflows</span>
-          <span class="mc"><svg class="i"><use href="#doc"/></svg>Reporting</span>
-        </div>
-        <a class="link" href="https://wa.me/919356992913?text=Hi%20Booked%20Flow%2C%20I%27d%20like%20to%20discuss%20a%20custom%20workflow%20for%20my%20lab." target="_blank" rel="noopener">Discuss Your Workflow <svg class="i s"><use href="#arrow"/></svg></a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section class="sec" id="how-it-works">
-  <div class="wrap">
-    <div class="head c">
-      <span class="tag">How it works</span>
-      <h2>From Manual Process to Automated Workflow</h2>
-      <p class="lead">We start with how your team works today and automate around it.</p>
-    </div>
-    <div class="hiw-g hiw" id="hiw">
-      <div class="hiw-line"></div>
-      <div class="hs" style="--k:0"><div class="hs-n">1</div><h3>Understand</h3><p>We map your current manual process.</p></div>
-      <div class="hs" style="--k:1"><div class="hs-n">2</div><h3>Design</h3><p>We design the automation around your existing workflow.</p></div>
-      <div class="hs" style="--k:2"><div class="hs-n">3</div><h3>Integrate</h3><p>We connect WhatsApp, forms, spreadsheets, CRM, calendars, APIs and other systems where required.</p></div>
-      <div class="hs" style="--k:3"><div class="hs-n">4</div><h3>Automate</h3><p>The workflow runs automatically while your team handles the exceptions and important decisions.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- INTERACTIVE DEMO -->
-<section class="sec demo" id="demo">
-  <div class="wrap">
-    <div class="head c">
-      <span class="tag">Live simulation</span>
-      <h2>See What Happens When a Patient Messages Your Lab</h2>
-      <p class="lead">Reply as the patient and watch the booking build itself on the right.</p>
-    </div>
-    <div class="demo-g">
-      <div class="phone">
-        <div class="chat-h"><div class="av"><svg class="i"><use href="#flask"/></svg></div><div><b>City Diagnostics</b><small><span class="dot"></span>Lab assistant</small></div></div>
-        <div class="chat-b" id="msgs" aria-live="polite"></div>
-        <div class="reply" id="reply"></div>
-      </div>
-      <div class="sys" aria-label="Automation running in the background">
-        <div class="sys-h"><b>Automation in the background</b><span class="live" id="live"><span class="dot"></span><span id="livet">Waiting for a message</span></span></div>
-        <ul class="chk" id="chk">
-          <li><span class="ci"><svg class="i"><use href="#check"/></svg></span>Patient details captured</li>
-          <li><span class="ci"><svg class="i"><use href="#check"/></svg></span>Tests identified</li>
-          <li><span class="ci"><svg class="i"><use href="#check"/></svg></span>Home collection requested</li>
-          <li><span class="ci"><svg class="i"><use href="#check"/></svg></span>Location checked</li>
-          <li><span class="ci"><svg class="i"><use href="#check"/></svg></span>Slot selected</li>
-          <li><span class="ci"><svg class="i"><use href="#check"/></svg></span>Technician notified</li>
-          <li><span class="ci"><svg class="i"><use href="#check"/></svg></span>Patient confirmation sent</li>
-        </ul>
-        <div class="rec">
-          <div class="rec-h">Booking record <span class="chip am" id="rstat">Draft</span></div>
-          <div class="rows">
-            <div class="row"><span>Patient</span><b class="e" id="r-name">Not yet captured</b></div>
-            <div class="row"><span>Tests</span><b class="e" id="r-tests">Not yet captured</b></div>
-            <div class="row"><span>Collection</span><b class="e" id="r-mode">Not yet captured</b></div>
-            <div class="row"><span>Location</span><b class="e" id="r-loc">Not yet captured</b></div>
-            <div class="row"><span>Slot</span><b class="e" id="r-slot">Not yet captured</b></div>
-            <div class="row"><span>Technician</span><b class="e" id="r-tech">Not assigned</b></div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="demo-cta">
-      <a class="btn btn-p" href="https://wa.me/919356992913?text=Hi%20Booked%20Flow%2C%20I%27d%20like%20this%20workflow%20built%20for%20my%20lab." target="_blank" rel="noopener">Build This for My Lab <svg class="i go s"><use href="#arrow"/></svg></a>
-      <small>Illustrative simulation with sample data. Your workflow is built around your lab's own rules.</small>
-    </div>
-  </div>
-</section>
-
-<!-- BEFORE / AFTER -->
-<section class="sec" id="use-cases">
-  <div class="wrap">
-    <div class="head c">
-      <span class="tag">Before and after</span>
-      <h2>From Manual Coordination to Automated Operations</h2>
-      <p class="lead">The same booking, handled two ways.</p>
-    </div>
-    <div class="ba-g" id="ba">
-      <div class="ba">
-        <div class="ba-h"><h3>Before: handled by staff</h3><span class="chip am">8 manual steps</span></div>
-        <ol>
-          <li style="--k:0"><span class="bd">1</span>Patient WhatsApp message</li>
-          <li style="--k:1"><span class="bd">2</span>Staff reads the message</li>
-          <li style="--k:2"><span class="bd">3</span>Staff asks for details<em>Waiting</em></li>
-          <li style="--k:3"><span class="bd">4</span>Staff checks availability</li>
-          <li style="--k:4"><span class="bd">5</span>Staff contacts the technician<em>Waiting</em></li>
-          <li style="--k:5"><span class="bd">6</span>Staff confirms with the patient</li>
-          <li style="--k:6"><span class="bd">7</span>Manual spreadsheet update</li>
-          <li style="--k:7"><span class="bd">8</span>Follow-up</li>
-        </ol>
-      </div>
-      <div class="ba af">
-        <div class="ba-h"><h3>After: handled by workflow</h3><span class="chip">Runs automatically</span></div>
-        <ol>
-          <li style="--k:0"><span class="bd"><svg class="i s" style="width:14px;height:14px;stroke-width:2.6"><use href="#check"/></svg></span>Patient message<em>Instant</em></li>
-          <li style="--k:1"><span class="bd"><svg class="i s" style="width:14px;height:14px;stroke-width:2.6"><use href="#check"/></svg></span>AI understands the request</li>
-          <li style="--k:2"><span class="bd"><svg class="i s" style="width:14px;height:14px;stroke-width:2.6"><use href="#check"/></svg></span>Details captured</li>
-          <li style="--k:3"><span class="bd"><svg class="i s" style="width:14px;height:14px;stroke-width:2.6"><use href="#check"/></svg></span>Workflow triggered</li>
-          <li style="--k:4"><span class="bd"><svg class="i s" style="width:14px;height:14px;stroke-width:2.6"><use href="#check"/></svg></span>Team and technician notified</li>
-          <li style="--k:5"><span class="bd"><svg class="i s" style="width:14px;height:14px;stroke-width:2.6"><use href="#check"/></svg></span>Patient receives confirmation</li>
-          <li style="--k:6"><span class="bd"><svg class="i s" style="width:14px;height:14px;stroke-width:2.6"><use href="#check"/></svg></span>Data recorded automatically</li>
-        </ol>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- IMPACT -->
-<section class="sec imp">
-  <div class="wrap">
-    <div class="head c">
-      <span class="tag">Business impact</span>
-      <h2>What Your Team Gets Back</h2>
-      <p class="lead">Time, focus and consistency, from workflows that run without being chased.</p>
-    </div>
-    <div class="imp-g">
-      <div class="ic"><div class="ic-i"><svg class="i"><use href="#bolt"/></svg></div><h3>Faster Responses</h3><p>Patients receive immediate responses to common requests.</p></div>
-      <div class="ic"><div class="ic-i"><svg class="i"><use href="#refresh"/></svg></div><h3>Less Repetitive Work</h3><p>Staff spend less time answering the same questions and entering the same information.</p></div>
-      <div class="ic"><div class="ic-i"><svg class="i"><use href="#link"/></svg></div><h3>Better Coordination</h3><p>Bookings, technicians and internal teams stay connected through automated workflows.</p></div>
-      <div class="ic"><div class="ic-i"><svg class="i"><use href="#shield"/></svg></div><h3>Fewer Manual Errors</h3><p>Structured workflows reduce mistakes caused by repetitive manual data handling.</p></div>
-      <div class="ic"><div class="ic-i"><svg class="i"><use href="#users"/></svg></div><h3>More Consistent Service</h3><p>Patients receive consistent responses regardless of who is handling the conversation.</p></div>
-      <div class="ic"><div class="ic-i"><svg class="i"><use href="#layers"/></svg></div><h3>Scalable Operations</h3><p>Handle more conversations and bookings without simply adding more administrative workload.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- CUSTOM -->
-<section class="sec" id="custom">
-  <div class="wrap">
-    <div class="cust">
-      <div class="head c">
-        <span class="tag">Custom automation</span>
-        <h2>Your Workflow Doesn't Need to Look Like Everyone Else's.</h2>
-        <p class="lead">We build automation around the way your laboratory actually operates.</p>
-      </div>
-      <div class="flow">
-        <div class="fb">
-          <h4>Your current process</h4>
-          <div class="old">
-            <span><svg class="i"><use href="#user"/></svg>Manual steps</span>
-            <span><svg class="i"><use href="#refresh"/></svg>Repeated tasks</span>
-            <span><svg class="i"><use href="#link"/></svg>Disconnected tools</span>
-          </div>
-        </div>
-        <div class="cn"><svg class="i"><use href="#arrow"/></svg></div>
-        <div class="fb bf">
-          <span class="logo-m" style="background:var(--ink)"><svg><use href="#mark"/></svg></span>
-          <b>Booked Flow</b>
-          <p>Maps, designs and connects your process</p>
-        </div>
-        <div class="cn"><svg class="i"><use href="#arrow"/></svg></div>
-        <div class="fb">
-          <h4>Automated workflow</h4>
-          <div class="new">
-            <span><svg class="i"><use href="#bolt"/></svg>Tasks run on their own</span>
-            <span><svg class="i"><use href="#link"/></svg>Tools stay in sync</span>
-            <span class="human"><svg class="i"><use href="#eye"/></svg>Your team handles exceptions</span>
-          </div>
-        </div>
-      </div>
-      <div class="ex" aria-label="Examples of custom automations">
-        <span>Patient follow-up</span><span>Technician reminders</span><span>Booking notifications</span><span>Staff alerts</span><span>Data synchronization</span><span>Daily reports</span><span>Lead routing</span><span>Custom internal workflows</span>
-      </div>
-      <div class="cust-cta"><a class="btn btn-p" href="https://wa.me/919356992913?text=Hi%20Booked%20Flow%2C%20here%20is%20what%20my%20team%20does%20manually%3A%20" target="_blank" rel="noopener">Tell Us What Your Team Does Manually <svg class="i go s"><use href="#arrow"/></svg></a></div>
-    </div>
-  </div>
-</section>
-
-<!-- WHO -->
-<section class="sec" style="padding-top:0" id="who">
-  <div class="wrap">
-    <div class="head c">
-      <span class="tag">Who it's for</span>
-      <h2>Built for Diagnostic Laboratories</h2>
-    </div>
-    <div class="who-g">
-      <div class="wc"><svg class="i"><use href="#flask"/></svg><h3>Independent Diagnostic Labs</h3></div>
-      <div class="wc"><svg class="i"><use href="#eye"/></svg><h3>Pathology Laboratories</h3></div>
-      <div class="wc"><svg class="i"><use href="#building"/></svg><h3>Multi-Branch Diagnostic Centres</h3></div>
-      <div class="wc"><svg class="i"><use href="#home"/></svg><h3>Home Collection Labs</h3></div>
-      <div class="wc"><svg class="i"><use href="#layers"/></svg><h3>Growing Diagnostic Chains</h3></div>
-    </div>
-  </div>
-</section>
-
-<!-- WHY -->
-<section class="sec why" id="why">
-  <div class="wrap why-g">
-    <div>
-      <span class="tag">Why Booked Flow</span>
-      <h2>Automation Built Around Your Lab, Not the Other Way Around</h2>
-      <p class="lead">No generic template. We fit the workflow to your lab, and your team stays in charge.</p>
-    </div>
-    <div class="wl">
-      <div class="wi"><div class="ic-i"><svg class="i"><use href="#flow"/></svg></div><div><h3>Workflow First</h3><p>We start with your actual process, not a generic template.</p></div></div>
-      <div class="wi"><div class="ic-i"><svg class="i"><use href="#bolt"/></svg></div><div><h3>Practical Automation</h3><p>Automate repetitive work that creates real operational value.</p></div></div>
-      <div class="wi"><div class="ic-i"><svg class="i"><use href="#link"/></svg></div><div><h3>Connected Systems</h3><p>Connect the tools your team already uses where appropriate.</p></div></div>
-      <div class="wi"><div class="ic-i"><svg class="i"><use href="#users"/></svg></div><div><h3>Human-in-the-Loop</h3><p>Automation handles repetitive tasks while your team remains in control of important decisions.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- TRUST -->
-<section class="sec" id="trust">
-  <div class="wrap">
-    <div class="head c">
-      <span class="tag">Our focus</span>
-      <h2>Designed for real laboratory workflows.</h2>
-      <p class="lead">Booked Flow is built around the day-to-day operations of a diagnostic lab.</p>
-    </div>
-    <div class="trust-g">
-      <div class="tbox">
-        <p class="t">Every part of what we build maps to a task your team already performs:</p>
-        <div class="tags">
-          <span><svg class="i"><use href="#msg"/></svg>Patient communication</span>
-          <span><svg class="i"><use href="#cal"/></svg>Booking workflows</span>
-          <span><svg class="i"><use href="#home"/></svg>Home collection</span>
-          <span><svg class="i"><use href="#flask"/></svg>Technician coordination</span>
-          <span><svg class="i"><use href="#building"/></svg>Internal operations</span>
-          <span><svg class="i"><use href="#layers"/></svg>Custom automation</span>
-        </div>
-        <!-- Add real testimonials or client logos here when available -->
-      </div>
-      <div class="tbox">
-        <div class="fnd"><div class="av">SJ</div><div><b>Sushant Jadhao</b><small>Founder, Booked Flow</small></div></div>
-        <p class="fp">Booked Flow exists to reduce repetitive operational work through practical automation, connecting patient communication, bookings, home collection and internal coordination into clear, reliable workflows.</p>
-        <div class="ct">
-          <a href="mailto:contact@bookedflow.net"><svg class="i"><use href="#mail"/></svg>contact@bookedflow.net</a>
-          <a href="tel:+919356992913"><svg class="i"><use href="#phone"/></svg>+91 93569 92913</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta" id="contact">
-  <div class="wrap">
-    <div class="cta-b">
-      <h2>How Much of Your Lab's Work Is Still Manual?</h2>
-      <p>Let's identify the repetitive processes in your laboratory and show you what can be automated.</p>
-      <div class="cta-a">
-        <a class="btn btn-p" href="https://wa.me/919356992913?text=Hi%20Booked%20Flow%2C%20I%27d%20like%20a%20free%20automation%20consultation%20for%20my%20lab." target="_blank" rel="noopener">Book a Free Automation Consultation <svg class="i go s"><use href="#arrow"/></svg></a>
-        <a class="btn btn-s" href="https://wa.me/919356992913?text=Hi%20Booked%20Flow%2C%20I%27d%20like%20to%20see%20a%20demo." target="_blank" rel="noopener">See a Demo</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="sec" id="faq" style="padding-top:0">
-  <div class="wrap">
-    <div class="head c">
-      <span class="tag">FAQ</span>
-      <h2>Questions Diagnostic Labs Ask</h2>
-    </div>
-    <div class="faq">
-      <details><summary>What can Booked Flow automate for diagnostic labs?<span class="pm"></span></summary><p>Patient queries on WhatsApp, test bookings, home sample collection coordination, reminders, staff and technician notifications, and custom workflows such as data entry and follow-ups.</p></details>
-      <details><summary>Can patients book tests through WhatsApp?<span class="pm"></span></summary><p>Yes. Patients message your lab as they normally would. The assistant collects the tests, collection mode, address and preferred time, then confirms the booking.</p></details>
-      <details><summary>Can WhatsApp automatically answer test price questions?<span class="pm"></span></summary><p>Yes, using the price list and test details you provide. Questions it can't answer are passed to your team.</p></details>
-      <details><summary>Can you automate home sample collection coordination?<span class="pm"></span></summary><p>Yes. The request is captured, availability is checked, a slot is coordinated, the technician is notified and the patient receives a confirmation.</p></details>
-      <details><summary>Can Booked Flow notify technicians automatically?<span class="pm"></span></summary><p>Yes. Technicians receive collection details such as test, address and slot without anyone copying and sending them manually.</p></details>
-      <details><summary>Can you integrate with our existing tools?<span class="pm"></span></summary><p>In most cases, yes. We connect WhatsApp, forms, spreadsheets, CRMs, calendars and APIs where required. What's possible depends on your current systems and access.</p></details>
-      <details><summary>Can you build custom workflows?<span class="pm"></span></summary><p>Yes. We design workflows around how your lab already operates, not the other way around.</p></details>
-      <details><summary>Will our staff still be able to handle conversations manually?<span class="pm"></span></summary><p>Yes. Your team can step into any conversation at any time. Automation handles the repetitive parts while people handle exceptions and important decisions.</p></details>
-      <details><summary>How does implementation work?<span class="pm"></span></summary><p>We map your current process, design the workflow, connect the systems involved, and launch. Most labs start with one workflow and expand from there.</p></details>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  <div class="wrap">
-    <div class="f-t">
-      <div class="f-b">
-        <a href="#top" class="logo"><span class="logo-m"><svg><use href="#mark"/></svg></span>Booked Flow</a>
-        <p>AI Automation for Diagnostic Labs</p>
-        <small>Automate the repetitive work. Serve more patients. Run your lab more efficiently.</small>
-      </div>
-      <div class="f-n">
-        <div><h4>Navigate</h4><a href="#solutions">Solutions</a><a href="#how-it-works">How It Works</a><a href="#use-cases">Use Cases</a><a href="#faq">FAQ</a></div>
-        <div><h4>Contact</h4><a href="https://wa.me/919356992913?text=Hi%20Booked%20Flow%2C%20I%27d%20like%20to%20book%20a%20demo%20for%20my%20diagnostic%20lab." target="_blank" rel="noopener">Book a Demo</a><a href="mailto:contact@bookedflow.net">contact@bookedflow.net</a><a href="tel:+919356992913">+91 93569 92913</a></div>
-      </div>
-    </div>
-    <div class="f-bt"><span>&copy; 2026 Booked Flow. All rights reserved.</span><div><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms</a></div></div>
-  </div>
-</footer>
-
-<a class="fab" href="https://wa.me/919356992913?text=Hi%20Booked%20Flow%2C%20I%27d%20like%20to%20book%20a%20demo%20for%20my%20diagnostic%20lab." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="i f"><use href="#wa"/></svg></a>
-
+<a class="fab" id="fab" href="https://wa.me/919356992913?text=Hi%20Booked%20Flow%2C%20I%27d%20like%20to%20know%20more." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.5z"/></svg></a>
 <script>
 (function(){
-var $=function(s,r){return (r||document).querySelector(s)};
-var nav=$("#nav"),prog=$("#prog"),burger=$("#burger");
-function onScroll(){
-  var y=window.scrollY,h=document.documentElement.scrollHeight-window.innerHeight;
-  nav.classList.toggle("sc",y>12);
-  prog.style.transform="scaleX("+(h>0?Math.min(y/h,1):0)+")";
-}
-addEventListener("scroll",onScroll,{passive:true});onScroll();
-
-burger.addEventListener("click",function(){
-  var o=nav.classList.toggle("open");
-  burger.setAttribute("aria-expanded",o);
-  burger.setAttribute("aria-label",o?"Close menu":"Open menu");
-});
-document.querySelectorAll("#menu a").forEach(function(a){a.addEventListener("click",function(){
-  nav.classList.remove("open");burger.setAttribute("aria-expanded","false");
-})});
-
-/* subtle spotlight on solution cards */
-document.querySelectorAll(".scard").forEach(function(c){
-  c.addEventListener("pointermove",function(e){
-    var r=c.getBoundingClientRect();
-    c.style.setProperty("--mx",(e.clientX-r.left)+"px");
-    c.style.setProperty("--my",(e.clientY-r.top)+"px");
-  });
-});
-
-/* reveal for how-it-works and before/after only */
-var io=new IntersectionObserver(function(es){es.forEach(function(e){
-  if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}
-})},{threshold:.35});
-["#hiw","#ba"].forEach(function(s){var el=$(s);if(el)io.observe(el)});
-
-/* interactive simulations (hero + demo section share one script) */
-var script=[
- {p:"Hi, I want to book a blood test.",a:"Sure. May I know your name, please?",c:[],s:"Reading request"},
- {p:"My name is Anita Deshmukh.",a:"Thanks, Anita. Which test would you like to book?",c:[0],r:{name:"Anita Deshmukh"},s:"Capturing patient details"},
- {p:"CBC and Vitamin D.",a:"Great. Would you prefer visiting the lab or home sample collection?",c:[1],r:{tests:"CBC, Vitamin D"},s:"Identifying tests"},
- {p:"Home collection.",a:"Got it. Please share your pincode and preferred time.",c:[2],r:{mode:"Home sample collection"},s:"Starting home collection"},
- {p:"411001, tomorrow morning.",a:"Your area is serviceable, and tomorrow 8:00 to 9:00 AM is available. Shall I confirm?",c:[3,4],r:{loc:"411001, serviceable",slot:"Tomorrow, 8 to 9 AM"},s:"Checking location and slots"},
- {p:"Yes, please confirm.",a:"Confirmed, Anita. CBC and Vitamin D, home collection tomorrow, 8 to 9 AM. Your technician has been notified and you'll get a reminder.",c:[5,6],r:{tech:"Rahul S., notified"},s:"Notifying technician",done:true}
-];
-
-function Sim(msgs,reply,hooks){
-  var idx=0,busy=false,auto=false,timers=[];
-  function t(fn,ms){var id=setTimeout(fn,ms);timers.push(id);return id}
-  function bubble(txt,cls){var d=document.createElement("div");d.className="b msg "+cls;d.textContent=txt;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
-  function renderReply(){
-    reply.innerHTML="";
-    if(idx>=script.length){
-      var b=document.createElement("button");b.className="rb";b.style.animation="none";b.textContent="Replay the simulation";
-      b.onclick=reset;reply.appendChild(b);return;
-    }
-    var btn=document.createElement("button");btn.className="rb";btn.textContent=script[idx].p;btn.disabled=busy;
-    btn.setAttribute("aria-label","Send as patient: "+script[idx].p);
-    btn.onclick=function(){send()};reply.appendChild(btn);
-    if(idx>0){var ap=document.createElement("button");ap.className="ap";ap.textContent="Auto-play";ap.onclick=function(){auto=true;send()};reply.appendChild(ap)}
-  }
-  function send(){
-    if(busy||idx>=script.length)return;
-    busy=true;var st=script[idx];renderReply();
-    bubble(st.p,"out");
-    if(hooks.start)hooks.start(st);
-    var ty=document.createElement("div");ty.className="typing msg";ty.innerHTML="<i></i><i></i><i></i>";
-    t(function(){msgs.appendChild(ty);msgs.scrollTop=msgs.scrollHeight},350);
-    t(function(){
-      ty.remove();bubble(st.a,"in");
-      if(hooks.step)hooks.step(st);
-      t(function(){
-        if(hooks.settle)hooks.settle(st);
-        idx++;busy=false;renderReply();
-        if(auto&&idx<script.length)t(send,1300);
-      },st.c.length*450+300);
-    },1500);
-  }
-  function reset(){
-    timers.forEach(clearTimeout);timers=[];
-    msgs.innerHTML="";idx=0;busy=false;auto=false;
-    if(hooks.reset)hooks.reset();
-    renderReply();t(send,700);
-  }
-  renderReply();
-  return {start:function(d){t(send,d||700)}};
-}
-
-/* hero simulation */
-var htc=$("#htc"),hcf=$("#hcf"),hstat=$("#h-stat");
-function setH(k,v){var e=$("#h-"+k);e.textContent=v;e.classList.remove("e")}
-var heroSim=Sim($("#hmsgs"),$("#hreply"),{
-  step:function(st){
-    if(st.r)for(var k in st.r){if(k!=="tech")setH(k,st.r[k])}
-    if(st.r&&st.r.tech){htc.classList.add("on");$("#htcn").textContent="Rahul S. assigned";$("#htcs").textContent="Technician notified on WhatsApp"}
-    if(st.done){hstat.textContent="Confirmed";hstat.className="chip";setTimeout(function(){hcf.classList.add("on")},700)}
-  },
-  reset:function(){
-    ["name","tests","mode","loc","slot"].forEach(function(k){var e=$("#h-"+k);e.textContent="Waiting";e.classList.add("e")});
-    hstat.textContent="Draft";hstat.className="chip am";
-    htc.classList.remove("on");hcf.classList.remove("on");
-    $("#htcn").textContent="Technician pending";$("#htcs").textContent="Assigned after confirmation";
-  }
-});
-heroSim.start(1400);
-
-/* demo section simulation */
-var items=document.querySelectorAll("#chk li"),live=$("#live"),livet=$("#livet");
-function setRec(id,v){var e=$("#r-"+id);e.textContent=v;e.classList.remove("e")}
-var started=false;
-var demoSim=Sim($("#msgs"),$("#reply"),{
-  start:function(st){livet.textContent=st.s;live.classList.add("on")},
-  step:function(st){
-    st.c.forEach(function(i,k){setTimeout(function(){items[i].classList.add("on")},k*450)});
-    if(st.r)for(var k in st.r)setRec(k,st.r[k]);
-    if(st.done){var rs=$("#rstat");rs.textContent="Confirmed";rs.className="chip"}
-  },
-  settle:function(st){
-    livet.textContent=st.done?"Workflow completed":"Waiting for patient";
-    if(st.done)live.classList.remove("on");
-  },
-  reset:function(){
-    items.forEach(function(li){li.classList.remove("on")});
-    ["name","tests","mode","loc","slot"].forEach(function(k){var e=$("#r-"+k);e.textContent="Not yet captured";e.classList.add("e")});
-    var tt=$("#r-tech");tt.textContent="Not assigned";tt.classList.add("e");
-    var rs=$("#rstat");rs.textContent="Draft";rs.className="chip am";
-    live.classList.remove("on");livet.textContent="Waiting for a message";
-  }
-});
-new IntersectionObserver(function(es,o){es.forEach(function(e){
-  if(e.isIntersecting&&!started){started=true;demoSim.start(700);o.disconnect()}
-})},{threshold:.5}).observe($(".phone"));
-/* hide the WhatsApp button while a chat simulation is on screen (phones/tablets) */
-var fab=$(".fab"),fabT=[$(".chat"),$(".phone")];
-function updFab(){
-  var hide=innerWidth<=900&&fabT.some(function(el){var r=el.getBoundingClientRect();return r.top<innerHeight*.85&&r.bottom>innerHeight*.15});
-  fab.classList.toggle("hide",hide);
-}
-addEventListener("scroll",updFab,{passive:true});addEventListener("resize",updFab);updFab();
+var $=function(s){return document.querySelector(s)};
+var pb=$("#pb");function sc(){var h=document.documentElement.scrollHeight-innerHeight;pb.style.transform="scaleX("+(h>0?scrollY/h:0)+")"}addEventListener("scroll",sc,{passive:true});sc();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll(".rv").forEach(function(e){io.observe(e)});
+var w=["Tally","WhatsApp","Excel","Email","Google Sheets","CRM","Quotations","Receivables","Inquiries","Daily summary"],h="";w.concat(w).forEach(function(x){h+="<span>"+x+"</span>"});$("#mt").innerHTML=h;
+document.querySelectorAll(".bc").forEach(function(c){c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect();c.style.setProperty("--x",e.clientX-r.left+"px");c.style.setProperty("--y",e.clientY-r.top+"px")})});
+var st=$("#stage");if(matchMedia("(pointer:fine)").matches)document.addEventListener("pointermove",function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;st.style.transform="rotateY("+x*8+"deg) rotateX("+-y*6+"deg)"});
+var sec=5*3600+12*60;setInterval(function(){sec++;var m=Math.floor(sec/60);$("#tm").textContent=Math.floor(m/60)+":"+("0"+(m%60)).slice(-2)},1000);
+/* calculator */
+function L(v){return v>=100?"₹"+(v/100).toFixed(2).replace(/\.?0+$/,"")+" Cr":"₹"+(Math.round(v*10)/10)+"L"}
+function calc(){var q=+$("#s1").value,v=+$("#s2").value,p=+$("#s3").value,o=+$("#s4").value;
+$("#v1").textContent=q;$("#v2").textContent=L(v);$("#v3").textContent=p+"%";$("#v4").textContent=L(o);
+var y=q*v*p/100*12;$("#o1").textContent=L(y);$("#o2").textContent="If just "+p+"% of your "+q+" monthly quotations convert because someone followed up in time.";$("#o3").textContent=L(o)}
+["s1","s2","s3","s4"].forEach(function(i){$("#"+i).addEventListener("input",calc)});calc();
+/* simulation */
+var S={
+q:{steps:["Quotation created","2-day wait elapsed","WhatsApp follow-up sent","Reply classified","Salesperson notified"],
+m:[["s","Hello! Following up on quotation #1042 (₹3.2L). Any questions we can answer?"],["c","Price is a bit high. Can you do better on 500+ units?"],["sys","Classified: needs discount"],["s","Understood. Our sales team will call you shortly with a revised offer."]],
+b:["Quotation goes out, wait 2 days","Customer replies","Continue","Continue"],a:"Sharma Traders needs a discount on quotation #1042 (₹3.2L). Call today.",on:[[0,1,2],[3],[3,4],[4]]},
+r:{steps:["Invoice past due date","Reminder sent","Promise to pay recorded","Follow-up on promised date","Escalated to owner"],
+m:[["s","Reminder: invoice INV-2207 for ₹4.8L was due 5 days ago. When can we expect payment?"],["c","Will pay on Friday."],["sys","Promise recorded: ₹4.8L · Friday"],["s","Thank you. We'll check in on Friday."],["sys","Friday · no payment found → escalated"]],
+b:["Invoice goes overdue","Customer replies","Continue","Continue","Skip to Friday"],a:"ABC Industries · ₹4.8L overdue. Promised Friday, not received. Escalation required.",on:[[0,1],[2],[2],[3],[4]]},
+i:{steps:["Inquiry received","Response timer running","5 hours, no reply","Holding reply sent","Salesperson alerted"],
+m:[["c","Price for 100 pieces?"],["sys","Timer started · no reply from sales"],["sys","5 hours · inquiry unhandled"],["s","Thanks for your inquiry. Our sales team will get back to you shortly."]],
+b:["Customer sends inquiry","Continue","Skip ahead 5 hours","Continue"],a:"Unanswered inquiry: 100 pieces. Customer waiting 5 hours. Reply now.",on:[[0],[1],[2],[3,4]]}};
+var key="q",pos=0,busy=false,tm=[],chat=$("#chat"),steps=$("#steps"),al=$("#alert"),nx=$("#next");
+function add(m){var d=document.createElement("div");if(m[0]==="sys"){d.className="sys"}else{d.className="m "+m[0]}d.textContent=m[1];chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function load(k){tm.forEach(clearTimeout);tm=[];key=k;pos=0;busy=false;chat.innerHTML="";al.className="alert";al.textContent="";steps.innerHTML="";
+S[k].steps.forEach(function(t){var li=document.createElement("li");li.textContent=t;steps.appendChild(li)});
+document.querySelectorAll("#tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.k===k)});upd()}
+function upd(){var s=S[key];if(pos>=s.m.length){nx.textContent="Replay simulation";nx.disabled=false;nx.onclick=function(){load(key)};return}
+nx.disabled=busy;nx.textContent=s.b[Math.min(pos,s.b.length-1)];nx.onclick=go}
+function go(){var s=S[key];if(busy||pos>=s.m.length)return;busy=true;upd();add(s.m[pos]);
+(s.on[pos]||[]).forEach(function(i,n){tm.push(setTimeout(function(){steps.children[i].classList.add("on")},n*400))});
+tm.push(setTimeout(function(){pos++;busy=false;if(pos>=s.m.length){al.innerHTML="<b>Notification to your team</b>";al.appendChild(document.createTextNode(s.a));al.classList.add("on")}upd()},900))}
+document.querySelectorAll("#tabs button").forEach(function(b){b.onclick=function(){load(b.dataset.k)}});load("q");
+var nv=document.querySelector("nav"),mn=$("#mn"),bgb=$("#bg"),sk=$("#sk"),hid=false;
+function cm(o){nv.classList.toggle("open",o);mn.classList.toggle("on",o);bgb.setAttribute("aria-expanded",o)}
+bgb.onclick=function(){cm(!mn.classList.contains("on"))};
+mn.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){cm(false)})});
+var fb=$("#fab");
+function sks(){var on=scrollY>500&&!hid;sk.classList.toggle("on",on);fb.classList.toggle("up",on);fb.classList.toggle("hide",hid&&innerWidth<=960)}
+addEventListener("scroll",sks,{passive:true});
+var ob=new IntersectionObserver(function(es){es.forEach(function(e){e.target._v=e.isIntersecting});hid=["#lab","#calc",".cta"].some(function(s){return $(s)._v});sks()},{threshold:.05});
+["#lab","#calc",".cta"].forEach(function(s){ob.observe($(s))});
 })();
 </script>
-</body>
-</html>
+</body></html>
