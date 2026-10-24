@@ -5,7 +5,7 @@
 <title>Booked Flow | Automation for Indian Manufacturers & Distributors</title>
 <meta name="description" content="Booked Flow follows up on quotations, overdue payments and missed inquiries so nothing slips through your team.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#07090d;--s1:#0e1218;--s2:#151a22;--ln:rgba(255,255,255,.09);--tx:#f3f1ec;--mu:#8e98a7;--ac:#ff6a3d;--am:#ffb347;--gr:#2bd48a;--rd:#ff5d5f;--g:linear-gradient(120deg,#ff6a3d,#ffb347);--sans:"Inter Tight",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--ser:"Instrument Serif",Georgia,serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -179,6 +179,91 @@ summary{font-size:17px}details p{padding-right:0}
 .fab:hover{transform:translateY(-3px) scale(1.06)}
 .fab.hide{opacity:0;pointer-events:none;transform:scale(.8)}
 @media(max-width:960px){.fab{width:56px;height:56px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}.fab svg{width:29px;height:29px}.fab.up{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+/* photo layers */
+.photo{position:absolute;inset:0;background:var(--img,none) center/cover}
+.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,9,7,.94) 0%,rgba(10,9,7,.7) 48%,rgba(10,9,7,.38) 100%),linear-gradient(180deg,transparent 60%,#0a0907 100%)}
+.cta{background:linear-gradient(rgba(10,9,7,.82),rgba(10,9,7,.92)),var(--img,none) center/cover}
+.phd{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.pa{display:flex;gap:10px}
+.pa button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(230,201,139,.4);font-size:26px;line-height:1;transition:.25s}
+.pa button:hover{background:var(--g);color:#17110a;border-color:transparent}
+.pc{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 18px;margin-top:44px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pc::-webkit-scrollbar{display:none}
+.pk{flex:0 0 min(420px,82%);height:540px;border-radius:8px;position:relative;overflow:hidden;scroll-snap-align:start;border:1px solid var(--ln);background:linear-gradient(160deg,#271e11,#0e0b07);display:flex;flex-direction:column;justify-content:flex-end;padding:30px}
+.pk:before{content:"";position:absolute;inset:0;background:var(--img,none) center/cover;transition:transform .9s}
+.pk:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,7,.1) 0%,rgba(10,9,7,.9) 100%)}
+.pk:hover:before{transform:scale(1.06)}
+.pk>*{position:relative;z-index:1}
+.pk i{position:absolute;top:26px;left:30px;font-family:var(--ser);font-style:normal;font-size:24px;color:var(--am)}
+.pk h3{font-size:36px}.pk p{color:#d8cfbd;font-size:15.5px;margin-top:8px}
+@media(max-width:640px){.pk{height:440px;padding:22px}.pk h3{font-size:28px}.pk i{left:22px}}
+/* modern blue theme */
+:root{--bg:#060a13;--s1:#0b1120;--s2:#121a2d;--ln:rgba(140,170,255,.14);--tx:#eef2fb;--mu:#93a0b8;--ac:#4f7cff;--am:#7dd3fc;--gr:#34d399;--rd:#fb7185;--g:linear-gradient(120deg,#4f7cff 0%,#22d3ee 100%);--ser:Sora,"Inter Tight",ui-sans-serif,system-ui,sans-serif}
+::selection{background:#4f7cff;color:#fff}
+body:before{display:none}
+h1,h2,h3,h4{font-weight:600;letter-spacing:-.035em}
+h1{font-size:clamp(40px,6vw,84px);line-height:1.04}
+h2{font-size:clamp(32px,4.4vw,58px);line-height:1.08}
+.gt.ser{font-style:normal}
+.eye{letter-spacing:.16em;font-size:12px;color:var(--am)}.eye:before{width:26px;background:var(--am)}
+.btn{border-radius:999px;text-transform:none;letter-spacing:0;font-size:15px;font-weight:600;height:54px;padding:0 30px;color:#fff;box-shadow:0 12px 36px rgba(79,124,255,.4)}
+.btn:hover{box-shadow:0 16px 46px rgba(34,211,238,.4)}
+.btn.o{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.2);color:var(--tx);box-shadow:none;backdrop-filter:blur(10px)}
+.btn.o:hover{border-color:var(--am);background:rgba(125,211,252,.08)}
+nav{border-radius:999px;background:rgba(8,13,26,.7)}
+nav .btn{font-size:14px;padding:0 22px}
+.nl{letter-spacing:0;text-transform:none;font-size:14px}
+.wm{font-family:var(--ser);font-weight:700;font-size:22px;letter-spacing:-.04em}
+.bg{border-radius:50%}
+.mn{border-radius:24px;background:rgba(8,13,26,.98)}
+.mesh{background:radial-gradient(520px 420px at 78% 12%,rgba(79,124,255,.38),transparent 70%),radial-gradient(460px 380px at 14% 40%,rgba(34,211,238,.16),transparent 70%),radial-gradient(520px 400px at 60% 100%,rgba(167,139,250,.18),transparent 70%);background-size:140% 140%;animation:au 14s ease-in-out infinite alternate}
+@keyframes au{to{background-position:30% 20%}}
+.grid{opacity:.5}
+.chip{border-radius:999px;letter-spacing:0;text-transform:none;font-size:13.5px;border-color:rgba(125,211,252,.3)}
+.chip i{background:var(--gr);box-shadow:0 0 12px var(--gr)}
+#gg stop:first-child{stop-color:#4f7cff}#gg stop:last-child{stop-color:#22d3ee}
+.card,.bc,.pn,.ctl,.out,.ba>div,.hw div,.pk{border-radius:22px}
+.ph{border-radius:36px}.ph>div{border-radius:26px}
+.pk h3{font-size:28px}.bc h3{font-size:26px}.hw h3{font-size:22px}.ba h3{font-size:24px}.ph h4{font-size:20px}
+.big{font-weight:600;letter-spacing:-.03em}.ring .big{font-size:34px}.out .big{font-size:clamp(44px,5.6vw,72px)}
+.tm,.hw i{font-weight:600}.hw i{font-size:52px}
+.mt{font-size:24px;font-weight:500;color:#3a4766}.mt span:before{color:var(--ac)}
+.photo:after{background:linear-gradient(90deg,rgba(6,10,19,.95) 0%,rgba(6,10,19,.72) 48%,rgba(6,10,19,.4) 100%),linear-gradient(180deg,transparent 60%,#060a13 100%)}
+.cta{background:linear-gradient(rgba(6,10,19,.8),rgba(6,10,19,.92)),var(--img,none) center/cover}
+.cta:before{background:radial-gradient(closest-side,rgba(79,124,255,.3),transparent)}
+.pk{background:linear-gradient(160deg,#10203f,#080d19)}
+.pk:after{background:linear-gradient(180deg,rgba(6,10,19,.05) 0%,rgba(6,10,19,.9) 100%)}
+.pk i{color:var(--am)}
+.b1{--k:#4f7cff}.b2{--k:#22d3ee}.b3{--k:#a78bfa}.b4{--k:#34d399}
+.bc{border-top:2px solid var(--k,var(--ac))}.bc .n{color:var(--k)}
+.bc:before{background:radial-gradient(420px circle at var(--x,50%) var(--y,0%),color-mix(in srgb,var(--k) 18%,transparent),transparent 60%)}
+.bc:hover{border-color:rgba(125,211,252,.4);border-top-color:var(--k)}
+.tag2{background:rgba(79,124,255,.18);border-radius:999px}
+.bub.a,.m.s{background:#0f3b36}.bub.b,.m.c{background:#1b2438}
+.fl span,.who span{border-radius:999px;background:var(--s2)}
+.tabs{border-radius:999px}.tabs button{border-radius:999px;letter-spacing:0}.tabs button.on{color:#fff}
+.sys{border-radius:999px;border-color:rgba(125,211,252,.5)}
+.steps li{border-radius:12px}.steps li.on{background:rgba(52,211,153,.1)}
+.alert{border-radius:16px;background:rgba(251,113,133,.09);border-color:rgba(251,113,133,.4)}
+.rp button{border-radius:999px;border-color:var(--ac);color:var(--am);letter-spacing:0}
+@keyframes pu{0%{box-shadow:0 0 0 0 rgba(79,124,255,.4)}70%,100%{box-shadow:0 0 0 12px transparent}}
+input[type=range]::-webkit-slider-thumb{box-shadow:0 0 0 6px rgba(79,124,255,.25)}
+input[type=range]::-moz-range-thumb{background:var(--ac)}
+.out{background:linear-gradient(160deg,#0e1a3a,#0a1020 70%);border-color:rgba(79,124,255,.4)}
+.att{background:rgba(251,113,133,.08);border-color:rgba(251,113,133,.35);border-radius:14px}
+.ba .af{border-color:rgba(52,211,153,.4);background:linear-gradient(160deg,rgba(52,211,153,.09),var(--s1))}
+summary:after{color:var(--am)}
+@media(min-width:641px){.card{background:linear-gradient(160deg,rgba(125,170,255,.1),rgba(125,170,255,.02))}}
+@media(max-width:640px){h1{font-size:clamp(34px,10.4vw,50px)}h2{font-size:clamp(28px,8.4vw,38px)}.btn{padding:0 24px}}
+.pk{background:radial-gradient(320px 260px at 75% 18%,color-mix(in srgb,var(--k,#4f7cff) 34%,transparent),transparent 70%),linear-gradient(160deg,#10203f,#080d19)}
+.art{position:absolute;left:22px;right:22px;top:70px;height:calc(100% - 230px)}
+.mc{position:absolute;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:13px;line-height:1.4;box-shadow:0 20px 40px rgba(0,0,0,.35);animation:fl 7s ease-in-out infinite}
+.mc b{display:block;font-size:14px}.mc small{color:#b5c0d6;font-size:12.5px}
+.mc.a1{left:0;top:0;width:76%}.mc.a2{right:0;bottom:0;width:68%;animation-delay:-3s}
+.sl{height:7px;border-radius:9px;background:rgba(255,255,255,.14);margin-top:9px}.sl.s{width:60%}
+.mchip{display:inline-block;margin-top:10px;padding:4px 11px;border-radius:999px;font-size:11.5px;background:color-mix(in srgb,var(--k) 28%,transparent);color:#fff}
+.pbar{height:8px;border-radius:9px;background:rgba(255,255,255,.12);margin-top:10px;overflow:hidden}.pbar span{display:block;height:100%;width:72%;background:var(--rd)}
+@media(max-width:640px){.art{top:60px;left:16px;right:16px;height:calc(100% - 190px)}.mc{padding:11px 13px;font-size:12px}}
 </style></head>
 <body>
 <div class="pb" id="pb"></div>
@@ -187,7 +272,7 @@ summary{font-size:17px}details p{padding-right:0}
 <div class="mn" id="mn"><a href="#solutions">Solutions</a><a href="#lab">Live demo</a><a href="#calc">Calculator</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a class="btn" href="https://wa.me/919356992913?text=Hi%20Booked%20Flow%2C%20I%27d%20like%20a%20demo%20for%20my%20business." target="_blank" rel="noopener">Book now</a></div>
 <a class="btn sk" id="sk" href="https://wa.me/919356992913?text=Hi%20Booked%20Flow%2C%20I%27d%20like%20to%20book%20now." target="_blank" rel="noopener">Book now</a>
 
-<header class="hero" id="top"><div class="mesh"></div><div class="grid"></div><div class="w hg">
+<header class="hero" id="top"><div class="photo" style="--img:url(images/hero.jpg)"></div><div class="mesh"></div><div class="grid"></div><div class="w hg">
 <div><span class="chip"><i></i>Automation for Indian Manufacturers &amp; Distributors</span>
 <h1>Your software knows. <span class="gt ser">Booked Flow acts.</span></h1>
 <p class="lead">The action layer on top of Tally and your existing tools. We follow up on quotations, chase overdue payments and catch missed inquiries, until the money is in.</p>
@@ -214,6 +299,13 @@ summary{font-size:17px}details p{padding-right:0}
 <div class="fl"><span>14 quotations · ₹8.4L</span><span>6 orders · ₹3.1L</span><span>₹8.2L overdue</span><span>3 inquiries unanswered</span></div></div>
 </div></div></section>
 
+<section style="padding-top:0"><div class="w"><div class="phd rv"><div><span class="eye">Made for your business</span><h2>Built for the way your business <span class="gt ser">actually runs.</span></h2></div><div class="pa"><button id="pcl" aria-label="Previous">&#8249;</button><button id="pcr" aria-label="Next">&#8250;</button></div></div>
+<div class="pc rv" id="pcs">
+<div class="pk" style="--img:url(images/quote.jpg);--k:#4f7cff"><i>01</i><div class="art"><div class="mc a1"><b>Quotation #1042</b><small>₹3.2L · Sharma Traders</small><div class="sl"></div><div class="sl s"></div><span class="mchip">Follow-up in 2 days</span></div><div class="mc a2"><small>Customer replied</small><b>Can you do better on 500+ units?</b><span class="mchip">Team notified</span></div></div><h3>Quotation follow-up</h3><p>Every quote gets chased, politely.</p></div>
+<div class="pk" style="--img:url(images/receivables.jpg);--k:#22d3ee"><i>02</i><div class="art"><div class="mc a1"><b>Invoice INV-2207</b><small>₹4.8L · ABC Industries</small><div class="pbar"><span></span></div><span class="mchip">5 days overdue</span></div><div class="mc a2"><small>Customer promised</small><b>Payment on Friday</b><span class="mchip">Reminder set</span></div></div><h3>Receivables</h3><p>Payments tracked until they arrive.</p></div>
+<div class="pk" style="--img:url(images/inquiries.jpg);--k:#a78bfa"><i>03</i><div class="art"><div class="mc a1"><small>New inquiry</small><b>Price for 100 pieces?</b><div class="sl"></div><span class="mchip">Waiting 5h 12m</span></div><div class="mc a2"><small>No reply from sales</small><b>Holding reply sent</b><span class="mchip">Team alerted</span></div></div><h3>Missed inquiries</h3><p>Fast replies win orders.</p></div>
+<div class="pk" style="--img:url(images/owner.jpg);--k:#34d399"><i>04</i><div class="art"><div class="mc a1"><b>Today's summary</b><small>Overdue ₹8.2L</small><div class="sl"></div><small>Received ₹3.6L</small><div class="sl s"></div><span class="mchip">6 new orders</span></div><div class="mc a2"><small>Needs attention</small><b>3 inquiries unanswered</b><span class="mchip">Sent 8:00 PM</span></div></div><h3>Owner's summary</h3><p>One message every evening.</p></div>
+</div></div></section>
 <section style="padding-top:0"><div class="w"><div class="rv"><span class="eye">Before and after</span><h2>Same team. <span class="gt ser">Nothing slips.</span></h2></div>
 <div class="ba rv"><div><h3>Today</h3><ul><li>Quotation goes out. "I'll follow up later." Then it's forgotten.</li><li>Customer says "I'll pay Friday." Nobody remembers Friday.</li><li>An inquiry sits for 5 hours before anyone replies.</li><li>The owner asks what's pending and staff dig through Tally.</li></ul></div>
 <div class="af"><h3>With Booked Flow</h3><ul><li>Every quotation gets a timed follow-up and a sorted reply.</li><li>Every promise to pay becomes a task on the promised date.</li><li>Slow inquiries alert your team and get a holding reply.</li><li>The owner gets one evening message with what needs attention.</li></ul></div></div></div></section>
@@ -246,7 +338,7 @@ summary{font-size:17px}details p{padding-right:0}
 <details><summary>Which tools can it connect to?</summary><p>Usually Tally, spreadsheets, WhatsApp, email and CRMs. We confirm what's possible with your setup before you commit.</p></details>
 <details><summary>Where do we start?</summary><p>With one workflow, typically quotation follow-up or receivables, then we expand.</p></details></div></section>
 
-<div class="cta"><div class="w"><h2>How many quotes never got a <span class="gt ser">real</span> follow-up?</h2><p class="lead">Tell us what your team still follows up by hand. We'll show you what can run on its own.</p><a class="btn" href="https://wa.me/919356992913?text=Hi%20Booked%20Flow%2C%20I%27d%20like%20to%20book%20now." target="_blank" rel="noopener">Book now</a></div></div>
+<div class="cta" style="--img:url(images/cta.jpg)"><div class="w"><h2>How many quotes never got a <span class="gt ser">real</span> follow-up?</h2><p class="lead">Tell us what your team still follows up by hand. We'll show you what can run on its own.</p><a class="btn" href="https://wa.me/919356992913?text=Hi%20Booked%20Flow%2C%20I%27d%20like%20to%20book%20now." target="_blank" rel="noopener">Book now</a></div></div>
 
 <footer><div class="w"><div class="ft"><div><div class="wm">Booked Flow</div><p style="margin-top:10px;max-width:300px">Automation for Indian Manufacturers &amp; Distributors.</p><p style="margin-top:12px;color:var(--tx)">Founder: Sushant Jadhao</p></div><div><a href="mailto:contact@bookedflow.net">contact@bookedflow.net</a><a href="tel:+919356992913">+91 93569 92913</a><a href="https://wa.me/919356992913" target="_blank" rel="noopener">WhatsApp</a></div></div><div class="fb"><span>&copy; 2026 Booked Flow. All rights reserved.</span><span>bookedflow.net</span></div></div></footer>
 
@@ -293,6 +385,7 @@ var nv=document.querySelector("nav"),mn=$("#mn"),bgb=$("#bg"),sk=$("#sk"),hid=fa
 function cm(o){nv.classList.toggle("open",o);mn.classList.toggle("on",o);bgb.setAttribute("aria-expanded",o)}
 bgb.onclick=function(){cm(!mn.classList.contains("on"))};
 mn.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){cm(false)})});
+var pcs=$("#pcs");$("#pcl").onclick=function(){pcs.scrollBy({left:-440,behavior:"smooth"})};$("#pcr").onclick=function(){pcs.scrollBy({left:440,behavior:"smooth"})};
 var fb=$("#fab");
 function sks(){var on=scrollY>500&&!hid;sk.classList.toggle("on",on);fb.classList.toggle("up",on);fb.classList.toggle("hide",hid&&innerWidth<=960)}
 addEventListener("scroll",sks,{passive:true});
