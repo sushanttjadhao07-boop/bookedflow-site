@@ -1,396 +1,280 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Booked Flow | Automation for Indian Manufacturers & Distributors</title>
-<meta name="description" content="Booked Flow follows up on quotations, overdue payments and missed inquiries so nothing slips through your team.">
+<title>Booked Flow | WhatsApp Lead Response &amp; Automation for Real Estate Developers</title>
+<meta name="description" content="Booked Flow replies to your Facebook and Instagram leads on WhatsApp in seconds, shares them with your sales team, and follows up automatically. Built for real estate developers in India.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Booked Flow | WhatsApp Lead Response &amp; Automation for Real Estate Developers">
+<meta property="og:description" content="Stop losing the leads you paid for. Instant WhatsApp replies, fair lead sharing, automatic follow-up and clear tracking.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#07090d;--s1:#0e1218;--s2:#151a22;--ln:rgba(255,255,255,.09);--tx:#f3f1ec;--mu:#8e98a7;--ac:#ff6a3d;--am:#ffb347;--gr:#2bd48a;--rd:#ff5d5f;--g:linear-gradient(120deg,#ff6a3d,#ffb347);--sans:"Inter Tight",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--ser:"Instrument Serif",Georgia,serif}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-body{background:var(--bg);color:var(--tx);font:16px/1.6 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-.w{width:min(1180px,calc(100% - 40px));margin:0 auto}
-h1,h2,h3{font-family:var(--ser);font-weight:400;letter-spacing:-.02em;line-height:1.02}
-h2{font-size:clamp(38px,5.2vw,68px)}
-.gt{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
-.eye{display:inline-flex;gap:10px;align-items:center;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--am);margin-bottom:18px}
-.eye:before{content:"";width:22px;height:1px;background:var(--am)}
-.lead{color:var(--mu);font-size:18.5px;max-width:560px;margin-top:20px}
-.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;font-weight:600;font-size:15px;background:var(--g);color:#1a0c05;transition:.3s;box-shadow:0 12px 40px rgba(255,106,61,.35)}
-.btn:hover{transform:translateY(-3px);box-shadow:0 18px 50px rgba(255,106,61,.5)}
-.btn.o{background:rgba(255,255,255,.04);color:var(--tx);border:1px solid var(--ln);box-shadow:none;backdrop-filter:blur(10px)}
-.btn.o:hover{border-color:var(--am)}
-nav{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:50;width:min(1000px,calc(100% - 28px));height:60px;padding:0 10px 0 24px;display:flex;align-items:center;justify-content:space-between;border-radius:999px;background:rgba(14,18,24,.65);border:1px solid var(--ln);backdrop-filter:blur(18px)}
-.wm{font-family:var(--ser);font-size:24px}
-.nl{display:flex;gap:28px;font-size:14px;color:var(--mu)}.nl a:hover{color:var(--tx)}
-nav .btn{height:42px;padding:0 20px;font-size:14px;box-shadow:none}
-.pb{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--g);transform:scaleX(0);transform-origin:left;z-index:60}
-/* hero */
-.hero{position:relative;padding:170px 0 80px;overflow:hidden}
-.mesh{position:absolute;inset:0;background:radial-gradient(600px 500px at 80% 10%,rgba(255,106,61,.28),transparent 70%),radial-gradient(500px 400px at 10% 30%,rgba(43,212,138,.10),transparent 70%),radial-gradient(500px 400px at 50% 100%,rgba(255,179,71,.12),transparent 70%)}
-.grid{position:absolute;inset:0;background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:70px 70px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 60% 20%,#000,transparent 80%);mask-image:radial-gradient(ellipse 70% 60% at 60% 20%,#000,transparent 80%)}
-.hg{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:50px;align-items:center}
-.chip{display:inline-flex;gap:10px;align-items:center;padding:8px 16px;border-radius:999px;border:1px solid var(--ln);background:rgba(255,255,255,.04);font-size:13.5px;color:var(--mu)}
-.chip i{width:7px;height:7px;border-radius:50%;background:var(--gr);box-shadow:0 0 12px var(--gr);animation:bl 1.6s infinite}@keyframes bl{50%{opacity:.35}}
-h1{font-size:clamp(50px,7.4vw,100px);margin:26px 0 24px}
-.hc{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
-.stage{position:relative;height:560px;perspective:1200px}
-.card{position:absolute;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid var(--ln);border-radius:24px;backdrop-filter:blur(16px);box-shadow:0 40px 80px rgba(0,0,0,.5);padding:22px;transition:transform .2s;animation:fl 7s ease-in-out infinite}
-@keyframes fl{50%{translate:0 -10px}}
-.c1{left:0;top:20px;width:330px}.c2{right:0;top:150px;width:300px;animation-delay:-2s}.c3{left:30px;bottom:10px;width:290px;animation-delay:-4s}
-.ch{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mu);margin-bottom:14px;letter-spacing:.06em;text-transform:uppercase}
-.big{font-family:var(--ser);font-size:44px;line-height:1}.big small{font-size:15px;font-family:var(--sans);color:var(--mu)}
-.ring{display:flex;gap:18px;align-items:center}
-.ring svg{width:96px;height:96px;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke-width:9;stroke-linecap:round}
-.ring .tr{stroke:rgba(255,255,255,.08)}.ring .fg{stroke:url(#gg);stroke-dasharray:264;stroke-dashoffset:264;animation:rg 2s .6s forwards}
-@keyframes rg{to{stroke-dashoffset:90}}
-.ln{display:flex;justify-content:space-between;font-size:13.5px;padding:9px 0;border-top:1px dashed var(--ln)}.ln b{font-weight:600}.red{color:var(--rd)}.grn{color:var(--gr)}
-.bub{padding:10px 13px;border-radius:14px;font-size:13.5px;max-width:88%;margin-bottom:8px;line-height:1.4}
-.bub.a{background:#164a37;border-top-left-radius:4px}.bub.b{background:#262d38;margin-left:auto;border-top-right-radius:4px}
-.tag2{display:inline-block;margin-top:6px;font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(255,106,61,.16);color:var(--am)}
-/* marquee */
-.mq{border-block:1px solid var(--ln);overflow:hidden;padding:22px 0;background:var(--s1)}
-.mt{display:flex;gap:56px;width:max-content;animation:mq 28s linear infinite;font-family:var(--ser);font-size:30px;color:#5d6877}
-.mt span:before{content:"✦";color:var(--ac);margin-right:56px;font-size:16px}
-@keyframes mq{to{transform:translateX(-50%)}}
-section{padding:120px 0;position:relative}
-.rv{opacity:0;transform:translateY(30px);transition:1s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
-/* bento */
-.bn{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:60px}
-.bc{background:var(--s1);border:1px solid var(--ln);border-radius:28px;padding:32px;position:relative;overflow:hidden;transition:.4s}
-.bc:before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--x,50%) var(--y,0%),rgba(255,106,61,.13),transparent 60%);opacity:0;transition:.3s}
-.bc:hover{border-color:rgba(255,179,71,.4);transform:translateY(-4px)}.bc:hover:before{opacity:1}
-.bc>*{position:relative}
-.b1{grid-column:span 4}.b2{grid-column:span 2}.b3{grid-column:span 2}.b4{grid-column:span 4}
-.bc h3{font-size:34px;margin-bottom:10px}.bc p{color:var(--mu);font-size:15.5px;max-width:440px}
-.n{font-size:12.5px;font-weight:600;color:var(--am);letter-spacing:.14em;margin-bottom:16px}
-.fl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:26px}
-.fl span{padding:8px 14px;border-radius:999px;background:var(--s2);border:1px solid var(--ln);font-size:13px}
-.fl i{font-style:normal;color:var(--ac)}
-.bar{display:flex;height:14px;border-radius:99px;overflow:hidden;gap:3px;margin-top:28px}
-.bar i{display:block}
-.lg{display:flex;gap:16px;font-size:12.5px;color:var(--mu);margin-top:12px;flex-wrap:wrap}
-.tm{font-family:var(--ser);font-size:56px;color:var(--rd);margin-top:20px;line-height:1}
-/* lab */
-.lab{background:var(--s1);border-block:1px solid var(--ln)}
-.tabs{display:inline-flex;gap:6px;padding:6px;border-radius:999px;border:1px solid var(--ln);background:var(--bg);margin:40px 0 26px;flex-wrap:wrap}
-.tabs button{padding:11px 22px;border-radius:999px;font-weight:500;font-size:14.5px;color:var(--mu);transition:.25s}
-.tabs button.on{background:var(--g);color:#1a0c05}
-.stg{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.pn{background:var(--bg);border:1px solid var(--ln);border-radius:28px;padding:28px;min-height:480px}
-.pn h4{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:600;margin-bottom:18px}
-.chat{display:flex;flex-direction:column;gap:10px;height:360px;overflow-y:auto;scrollbar-width:none}.chat::-webkit-scrollbar{display:none}
-.m{max-width:84%;padding:11px 15px;border-radius:16px;font-size:14.5px;line-height:1.45;animation:in .4s both}
-@keyframes in{from{opacity:0;transform:translateY(8px)}}
-.m.s{background:#164a37;border-top-left-radius:4px}.m.c{background:#262d38;align-self:flex-end;border-top-right-radius:4px}
-.sys{align-self:center;font-size:12.5px;color:var(--am);border:1px dashed rgba(255,179,71,.5);padding:6px 14px;border-radius:999px;animation:in .4s both;text-align:center}
-.steps{list-style:none;display:grid;gap:6px;margin-bottom:18px}
-.steps li{display:flex;align-items:center;gap:12px;font-size:14.5px;color:#5f6a79;padding:10px 12px;border-radius:12px;transition:.4s}
-.steps li:before{content:"";width:20px;height:20px;border-radius:50%;border:1.5px solid #333c49;flex:none;transition:.4s}
-.steps li.on{color:#fff;background:rgba(43,212,138,.1)}
-.steps li.on:before{background:var(--gr) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23062' stroke-width='3.5'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/70%;border-color:var(--gr)}
-.alert{border-radius:16px;padding:18px;background:rgba(255,93,95,.1);border:1px solid rgba(255,93,95,.4);font-size:14.5px;opacity:.2;transition:.5s}.alert.on{opacity:1}.alert b{display:block;margin-bottom:4px}
-.rp{margin-top:18px}.rp button{width:100%;padding:13px 18px;border-radius:999px;border:1.5px solid var(--ac);color:var(--am);font-weight:600;font-size:14px;text-align:left;animation:pu 2s infinite}
-@keyframes pu{0%{box-shadow:0 0 0 0 rgba(255,106,61,.35)}70%,100%{box-shadow:0 0 0 12px transparent}}
-.rp button:hover:not(:disabled){background:var(--ac);color:#fff}.rp button:disabled{opacity:.35;animation:none;cursor:default}
-.note{font-size:13px;color:#6c7685;margin-top:22px}
-/* calc */
-.cg{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:56px}
-.in{}
-.ctl{background:var(--s1);border:1px solid var(--ln);border-radius:28px;padding:34px;display:grid;gap:26px;align-content:start}
-.ctl label{display:flex;justify-content:space-between;font-size:15px;margin-bottom:10px}.ctl label b{color:var(--am)}
-input[type=range]{width:100%;appearance:none;height:6px;border-radius:9px;background:var(--s2);outline:0}
-input[type=range]::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border-radius:50%;background:var(--g);box-shadow:0 0 0 6px rgba(255,106,61,.2);cursor:pointer}
-input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:var(--ac);cursor:pointer}
-.out{border-radius:28px;padding:38px;background:linear-gradient(160deg,#241109,#12161d 70%);border:1px solid rgba(255,106,61,.35);display:flex;flex-direction:column;justify-content:center}
-.out span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
-.out .big{font-size:clamp(54px,7vw,88px);margin:10px 0 6px}
-.out p{color:var(--mu);font-size:15px}.out hr{border:0;border-top:1px dashed var(--ln);margin:24px 0}
-/* owner */
-.ow{display:grid;grid-template-columns:1fr 380px;gap:80px;align-items:center}
-.ph{border-radius:40px;border:1px solid var(--ln);background:var(--s1);padding:14px;box-shadow:0 50px 100px rgba(0,0,0,.6);transform:rotate(2deg)}
-.ph>div{border-radius:28px;background:var(--bg);padding:22px}
-.ph h4{font-family:var(--ser);font-weight:400;font-size:25px;margin-bottom:12px}
-.ph .ln{font-size:14px}
-.att{margin-top:14px;padding:14px;border-radius:14px;background:rgba(255,93,95,.1);border:1px solid rgba(255,93,95,.35);font-size:13.5px;display:grid;gap:5px}
-/* how */
-.hw{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
-.hw div{padding:34px;border-radius:28px;background:var(--s1);border:1px solid var(--ln)}
-.hw i{font-style:normal;font-family:var(--ser);font-size:64px;line-height:1}
-.hw h3{font-size:28px;margin:14px 0 8px}.hw p{color:var(--mu);font-size:15.5px}
-.who{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}.who span{padding:12px 22px;border-radius:999px;border:1px solid var(--ln);background:var(--s1)}
-details{border-bottom:1px solid var(--ln);max-width:840px}
-summary{cursor:pointer;list-style:none;padding:24px 0;font-size:19px;font-weight:600;display:flex;justify-content:space-between;gap:20px}
-summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:28px;color:var(--ac);transition:.3s}details[open] summary:after{transform:rotate(45deg)}
-details p{padding:0 40px 24px 0;color:var(--mu)}
-.cta{text-align:center;padding:140px 0;position:relative;overflow:hidden}
-.cta:before{content:"";position:absolute;left:50%;top:50%;width:900px;height:600px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,106,61,.3),transparent);}
-.cta .w{position:relative}.cta h2{font-size:clamp(42px,7vw,92px);max-width:960px;margin:0 auto}.cta .lead{margin:24px auto 38px}
-footer{border-top:1px solid var(--ln);padding:56px 0 28px;color:var(--mu);font-size:14.5px}
-.ft{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-bottom:34px}.ft .wm{color:var(--tx)}.ft a{display:block;margin-bottom:8px}.ft a:hover{color:var(--am)}
-.fb{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;padding-top:22px;border-top:1px solid var(--ln)}
-@media(max-width:960px){.nl{display:none}.hg,.stg,.cg,.ow,.hw{grid-template-columns:1fr}.stage{height:auto;display:grid;gap:14px}.card{position:relative;inset:auto;width:100%!important;animation:none}.bn{grid-template-columns:1fr}.b1,.b2,.b3,.b4{grid-column:auto}section{padding:80px 0}.hero{padding-top:130px}.ow{gap:40px}.pn{min-height:0}.ph{transform:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.ring .fg{stroke-dashoffset:90}}
-html,body{max-width:100%;overflow-x:clip}
-.bg{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);position:relative;flex:none}
-.bg i{position:absolute;left:14px;right:14px;height:2px;background:var(--tx);border-radius:2px;transition:.3s}
-.bg i:nth-child(1){top:17px}.bg i:nth-child(2){top:25px}
-nav.open .bg i:nth-child(1){top:21px;transform:rotate(45deg)}nav.open .bg i:nth-child(2){top:21px;transform:rotate(-45deg)}
-.mn{position:fixed;left:14px;right:14px;top:calc(84px + env(safe-area-inset-top,0px));z-index:49;padding:10px 24px 24px;border-radius:28px;background:rgba(14,18,24,.98);border:1px solid var(--ln);opacity:0;visibility:hidden;transform:translateY(-10px);transition:.3s}
+:root{color-scheme:dark;--bg:#071426;--s1:#0B1F3A;--s2:#12294A;--ln:rgba(255,255,255,.1);--tx:#F2F6FB;--mu:#9FB0C6;--g:#10B981;--g2:#34D399;--gr:linear-gradient(120deg,#10B981,#34D399);--f:"Plus Jakarta Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:90px;max-width:100%;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+a{color:inherit;text-decoration:none}p,h1,h2,h3,ul{margin:0}ul{padding:0;list-style:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.w{width:min(1160px,calc(100% - 36px));margin:0 auto}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.08;font-weight:700}
+h1{font-size:clamp(2.4rem,6.4vw,4.6rem);font-weight:800}
+h2{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:800;max-width:780px}
+h3{font-size:1.2rem}
+.gt{background:var(--gr);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eye{display:inline-flex;align-items:center;gap:10px;font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--g2);margin-bottom:16px}
+.eye::before{content:"";width:24px;height:1px;background:var(--g2)}
+.lead{color:var(--mu);font-size:1.12rem;max-width:580px;margin-top:18px}
+.ctr{text-align:center}.ctr h2,.ctr .lead{margin-left:auto;margin-right:auto}
+section{padding:96px 0;position:relative}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 28px;border-radius:999px;font-weight:700;font-size:.95rem;background:var(--gr);color:#04251B;box-shadow:0 12px 34px rgba(16,185,129,.35);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(16,185,129,.5)}
+.btn.o{background:rgba(255,255,255,.05);color:var(--tx);border:1px solid rgba(255,255,255,.22);box-shadow:none}
+.btn.o:hover{border-color:var(--g2)}
+:is(a,button,summary):focus-visible{outline:3px solid var(--g2);outline-offset:3px}
+.pb{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:100%;background:var(--gr);transform:scaleX(0);transform-origin:left;z-index:70}
+/* nav */
+nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:50;width:min(1020px,calc(100% - 24px));height:60px;padding:0 9px 0 24px;display:flex;align-items:center;justify-content:space-between;border-radius:999px;background:rgba(11,31,58,.72);border:1px solid var(--ln);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.wm{font-weight:800;font-size:1.3rem;letter-spacing:-.04em}
+.nl{display:flex;gap:28px;font-size:.9rem;font-weight:500;color:var(--mu)}.nl a:hover{color:var(--tx)}
+nav .btn{height:42px;padding:0 20px;font-size:.88rem;box-shadow:none}
+.bg{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);position:relative}
+.bg i{position:absolute;left:14px;right:14px;height:2px;background:var(--tx);border-radius:2px;transition:.3s}.bg i:first-child{top:17px}.bg i:last-child{top:25px}
+nav.open .bg i:first-child{top:21px;transform:rotate(45deg)}nav.open .bg i:last-child{top:21px;transform:rotate(-45deg)}
+.mn{position:fixed;left:12px;right:12px;top:calc(80px + env(safe-area-inset-top,0px));z-index:49;padding:8px 22px 22px;border-radius:24px;background:#0B1F3A;border:1px solid var(--ln);opacity:0;visibility:hidden;transform:translateY(-8px);transition:.25s}
 .mn.on{opacity:1;visibility:visible;transform:none}
-.mn a:not(.btn){display:block;padding:16px 0;border-bottom:1px solid var(--ln);font-size:18px}
-.mn .btn{width:100%;justify-content:center;margin-top:18px}
-.sk{position:fixed;z-index:48;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:none;justify-content:center;height:56px;transform:translateY(140%);transition:.4s}
-.sk.on{transform:none}
-.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px}
-.ba>div{padding:34px;border-radius:28px;border:1px solid var(--ln);background:var(--s1)}
-.ba .af{border-color:rgba(43,212,138,.4);background:linear-gradient(160deg,rgba(43,212,138,.09),var(--s1))}
-.ba h3{font-size:30px;margin-bottom:16px}
-.ba ul{list-style:none}
-.ba li{display:flex;gap:12px;padding:12px 0;border-top:1px dashed var(--ln);font-size:15.5px;color:var(--mu)}
-.ba .af li{color:var(--tx)}
-.ba li:before{content:"✕";color:var(--rd);flex:none}.ba .af li:before{content:"✓";color:var(--gr)}
-input[type=range]{touch-action:pan-y;height:8px}input[type=range]::-webkit-slider-thumb{width:30px;height:30px}
-@media(hover:none){.bc:hover,.btn:hover{transform:none}}
-@media(max-width:960px){.bg{display:block}nav .btn{display:none}nav{padding:0 8px 0 22px}.sk{display:flex}footer{padding-bottom:104px}.ba{grid-template-columns:1fr}}
-@media(max-width:640px){
-.w{width:calc(100% - 32px)}
-h1{font-size:clamp(42px,12.5vw,60px)}h2{font-size:clamp(34px,10vw,46px)}
-.lead{font-size:16.5px}
-section{padding:68px 0}.hero{padding:112px 0 56px}.cta{padding:90px 0}
-.bc{padding:24px;border-radius:22px}.bc h3{font-size:28px}.ba>div{padding:24px;border-radius:22px}
-.pn,.ctl,.out{padding:20px;border-radius:22px}.chat{height:300px}
-.tabs{display:grid;grid-template-columns:1fr;width:100%;border-radius:22px}.tabs button{padding:14px}
-.hc .btn{width:100%;justify-content:center}
-.card{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--s1);padding:18px}
-.mt{font-size:24px;gap:40px}.mt span:before{margin-right:40px}
-.hw div{padding:26px}.ph{max-width:360px;margin:0 auto}
-summary{font-size:17px}details p{padding-right:0}
-}
-.fab{position:fixed;z-index:47;right:22px;bottom:calc(22px + env(safe-area-inset-bottom,0px));width:62px;height:62px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 32px rgba(37,211,102,.45);transition:transform .3s,bottom .35s,opacity .3s}
-.fab svg{width:32px;height:32px;fill:#fff;position:relative}
-.fab:before{content:"";position:absolute;inset:0;border-radius:50%;background:#25d366;animation:wp 2.4s infinite}
-@keyframes wp{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.7);opacity:0}}
-.fab:hover{transform:translateY(-3px) scale(1.06)}
-.fab.hide{opacity:0;pointer-events:none;transform:scale(.8)}
-@media(max-width:960px){.fab{width:56px;height:56px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}.fab svg{width:29px;height:29px}.fab.up{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
-/* photo layers */
-.photo{position:absolute;inset:0;background:var(--img,none) center/cover}
-.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,9,7,.94) 0%,rgba(10,9,7,.7) 48%,rgba(10,9,7,.38) 100%),linear-gradient(180deg,transparent 60%,#0a0907 100%)}
-.cta{background:linear-gradient(rgba(10,9,7,.82),rgba(10,9,7,.92)),var(--img,none) center/cover}
-.phd{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
-.pa{display:flex;gap:10px}
-.pa button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(230,201,139,.4);font-size:26px;line-height:1;transition:.25s}
-.pa button:hover{background:var(--g);color:#17110a;border-color:transparent}
-.pc{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 18px;margin-top:44px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.pc::-webkit-scrollbar{display:none}
-.pk{flex:0 0 min(420px,82%);height:540px;border-radius:8px;position:relative;overflow:hidden;scroll-snap-align:start;border:1px solid var(--ln);background:linear-gradient(160deg,#271e11,#0e0b07);display:flex;flex-direction:column;justify-content:flex-end;padding:30px}
-.pk:before{content:"";position:absolute;inset:0;background:var(--img,none) center/cover;transition:transform .9s}
-.pk:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,7,.1) 0%,rgba(10,9,7,.9) 100%)}
-.pk:hover:before{transform:scale(1.06)}
-.pk>*{position:relative;z-index:1}
-.pk i{position:absolute;top:26px;left:30px;font-family:var(--ser);font-style:normal;font-size:24px;color:var(--am)}
-.pk h3{font-size:36px}.pk p{color:#d8cfbd;font-size:15.5px;margin-top:8px}
-@media(max-width:640px){.pk{height:440px;padding:22px}.pk h3{font-size:28px}.pk i{left:22px}}
-/* modern blue theme */
-:root{--bg:#060a13;--s1:#0b1120;--s2:#121a2d;--ln:rgba(140,170,255,.14);--tx:#eef2fb;--mu:#93a0b8;--ac:#4f7cff;--am:#7dd3fc;--gr:#34d399;--rd:#fb7185;--g:linear-gradient(120deg,#4f7cff 0%,#22d3ee 100%);--ser:Sora,"Inter Tight",ui-sans-serif,system-ui,sans-serif}
-::selection{background:#4f7cff;color:#fff}
-body:before{display:none}
-h1,h2,h3,h4{font-weight:600;letter-spacing:-.035em}
-h1{font-size:clamp(40px,6vw,84px);line-height:1.04}
-h2{font-size:clamp(32px,4.4vw,58px);line-height:1.08}
-.gt.ser{font-style:normal}
-.eye{letter-spacing:.16em;font-size:12px;color:var(--am)}.eye:before{width:26px;background:var(--am)}
-.btn{border-radius:999px;text-transform:none;letter-spacing:0;font-size:15px;font-weight:600;height:54px;padding:0 30px;color:#fff;box-shadow:0 12px 36px rgba(79,124,255,.4)}
-.btn:hover{box-shadow:0 16px 46px rgba(34,211,238,.4)}
-.btn.o{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.2);color:var(--tx);box-shadow:none;backdrop-filter:blur(10px)}
-.btn.o:hover{border-color:var(--am);background:rgba(125,211,252,.08)}
-nav{border-radius:999px;background:rgba(8,13,26,.7)}
-nav .btn{font-size:14px;padding:0 22px}
-.nl{letter-spacing:0;text-transform:none;font-size:14px}
-.wm{font-family:var(--ser);font-weight:700;font-size:22px;letter-spacing:-.04em}
-.bg{border-radius:50%}
-.mn{border-radius:24px;background:rgba(8,13,26,.98)}
-.mesh{background:radial-gradient(520px 420px at 78% 12%,rgba(79,124,255,.38),transparent 70%),radial-gradient(460px 380px at 14% 40%,rgba(34,211,238,.16),transparent 70%),radial-gradient(520px 400px at 60% 100%,rgba(167,139,250,.18),transparent 70%);background-size:140% 140%;animation:au 14s ease-in-out infinite alternate}
-@keyframes au{to{background-position:30% 20%}}
-.grid{opacity:.5}
-.chip{border-radius:999px;letter-spacing:0;text-transform:none;font-size:13.5px;border-color:rgba(125,211,252,.3)}
-.chip i{background:var(--gr);box-shadow:0 0 12px var(--gr)}
-#gg stop:first-child{stop-color:#4f7cff}#gg stop:last-child{stop-color:#22d3ee}
-.card,.bc,.pn,.ctl,.out,.ba>div,.hw div,.pk{border-radius:22px}
-.ph{border-radius:36px}.ph>div{border-radius:26px}
-.pk h3{font-size:28px}.bc h3{font-size:26px}.hw h3{font-size:22px}.ba h3{font-size:24px}.ph h4{font-size:20px}
-.big{font-weight:600;letter-spacing:-.03em}.ring .big{font-size:34px}.out .big{font-size:clamp(44px,5.6vw,72px)}
-.tm,.hw i{font-weight:600}.hw i{font-size:52px}
-.mt{font-size:24px;font-weight:500;color:#3a4766}.mt span:before{color:var(--ac)}
-.photo:after{background:linear-gradient(90deg,rgba(6,10,19,.95) 0%,rgba(6,10,19,.72) 48%,rgba(6,10,19,.4) 100%),linear-gradient(180deg,transparent 60%,#060a13 100%)}
-.cta{background:linear-gradient(rgba(6,10,19,.8),rgba(6,10,19,.92)),var(--img,none) center/cover}
-.cta:before{background:radial-gradient(closest-side,rgba(79,124,255,.3),transparent)}
-.pk{background:linear-gradient(160deg,#10203f,#080d19)}
-.pk:after{background:linear-gradient(180deg,rgba(6,10,19,.05) 0%,rgba(6,10,19,.9) 100%)}
-.pk i{color:var(--am)}
-.b1{--k:#4f7cff}.b2{--k:#22d3ee}.b3{--k:#a78bfa}.b4{--k:#34d399}
-.bc{border-top:2px solid var(--k,var(--ac))}.bc .n{color:var(--k)}
-.bc:before{background:radial-gradient(420px circle at var(--x,50%) var(--y,0%),color-mix(in srgb,var(--k) 18%,transparent),transparent 60%)}
-.bc:hover{border-color:rgba(125,211,252,.4);border-top-color:var(--k)}
-.tag2{background:rgba(79,124,255,.18);border-radius:999px}
-.bub.a,.m.s{background:#0f3b36}.bub.b,.m.c{background:#1b2438}
-.fl span,.who span{border-radius:999px;background:var(--s2)}
-.tabs{border-radius:999px}.tabs button{border-radius:999px;letter-spacing:0}.tabs button.on{color:#fff}
-.sys{border-radius:999px;border-color:rgba(125,211,252,.5)}
-.steps li{border-radius:12px}.steps li.on{background:rgba(52,211,153,.1)}
-.alert{border-radius:16px;background:rgba(251,113,133,.09);border-color:rgba(251,113,133,.4)}
-.rp button{border-radius:999px;border-color:var(--ac);color:var(--am);letter-spacing:0}
-@keyframes pu{0%{box-shadow:0 0 0 0 rgba(79,124,255,.4)}70%,100%{box-shadow:0 0 0 12px transparent}}
-input[type=range]::-webkit-slider-thumb{box-shadow:0 0 0 6px rgba(79,124,255,.25)}
-input[type=range]::-moz-range-thumb{background:var(--ac)}
-.out{background:linear-gradient(160deg,#0e1a3a,#0a1020 70%);border-color:rgba(79,124,255,.4)}
-.att{background:rgba(251,113,133,.08);border-color:rgba(251,113,133,.35);border-radius:14px}
-.ba .af{border-color:rgba(52,211,153,.4);background:linear-gradient(160deg,rgba(52,211,153,.09),var(--s1))}
-summary:after{color:var(--am)}
-@media(min-width:641px){.card{background:linear-gradient(160deg,rgba(125,170,255,.1),rgba(125,170,255,.02))}}
-@media(max-width:640px){h1{font-size:clamp(34px,10.4vw,50px)}h2{font-size:clamp(28px,8.4vw,38px)}.btn{padding:0 24px}}
-.pk{background:radial-gradient(320px 260px at 75% 18%,color-mix(in srgb,var(--k,#4f7cff) 34%,transparent),transparent 70%),linear-gradient(160deg,#10203f,#080d19)}
-.art{position:absolute;left:22px;right:22px;top:70px;height:calc(100% - 230px)}
-.mc{position:absolute;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:13px;line-height:1.4;box-shadow:0 20px 40px rgba(0,0,0,.35);animation:fl 7s ease-in-out infinite}
-.mc b{display:block;font-size:14px}.mc small{color:#b5c0d6;font-size:12.5px}
-.mc.a1{left:0;top:0;width:76%}.mc.a2{right:0;bottom:0;width:68%;animation-delay:-3s}
-.sl{height:7px;border-radius:9px;background:rgba(255,255,255,.14);margin-top:9px}.sl.s{width:60%}
-.mchip{display:inline-block;margin-top:10px;padding:4px 11px;border-radius:999px;font-size:11.5px;background:color-mix(in srgb,var(--k) 28%,transparent);color:#fff}
-.pbar{height:8px;border-radius:9px;background:rgba(255,255,255,.12);margin-top:10px;overflow:hidden}.pbar span{display:block;height:100%;width:72%;background:var(--rd)}
-@media(max-width:640px){.art{top:60px;left:16px;right:16px;height:calc(100% - 190px)}.mc{padding:11px 13px;font-size:12px}}
+.mn a:not(.btn){display:block;padding:15px 0;border-bottom:1px solid var(--ln);font-size:1.1rem}.mn .btn{width:100%;margin-top:16px}
+/* hero */
+.hero{padding:150px 0 80px;overflow:hidden;background:radial-gradient(560px 460px at 82% 8%,rgba(16,185,129,.26),transparent 70%),radial-gradient(520px 420px at 6% 40%,rgba(59,130,246,.16),transparent 70%),var(--bg)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 60% 20%,#000,transparent 80%);mask-image:radial-gradient(ellipse 70% 60% at 60% 20%,#000,transparent 80%);opacity:.6}
+.hg{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;border:1px solid rgba(52,211,153,.35);background:rgba(255,255,255,.04);font-size:.82rem;color:var(--mu);margin-bottom:24px}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--g2);box-shadow:0 0 12px var(--g2);animation:bl 1.6s infinite}@keyframes bl{50%{opacity:.3}}
+.hero .lead{max-width:540px;margin:22px 0 30px}
+.hc{display:flex;flex-wrap:wrap;gap:12px}
+.small{margin-top:24px;font-size:.88rem;color:var(--mu)}
+.stage{position:relative;height:540px}
+.gl{position:absolute;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid var(--ln);border-radius:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 36px 70px rgba(0,0,0,.45);padding:20px;animation:fl 7s ease-in-out infinite}
+@keyframes fl{50%{translate:0 -10px}}
+.c1{left:0;top:10px;width:300px}.c3{right:0;bottom:30px;width:290px;animation-delay:-3s}
+.ph{position:absolute;left:50%;top:70px;margin-left:-110px;width:240px;background:#111;border-radius:36px;padding:9px;box-shadow:0 36px 70px rgba(0,0,0,.55);z-index:2;animation:fl 8s ease-in-out infinite;animation-delay:-1.5s}
+.ph .scr{background:#ECE5DD;border-radius:28px;overflow:hidden;min-height:360px;display:flex;flex-direction:column}
+.ph .hd{background:#075E54;color:#fff;padding:12px 14px;font-size:.85rem;font-weight:700}.ph .hd small{display:block;font-weight:400;opacity:.8;font-size:.7rem}
+.ph .bd{padding:14px 10px;display:flex;flex-direction:column;gap:7px}
+.ph .tg{align-self:center;background:rgba(255,255,255,.75);color:#555;font-size:.65rem;padding:2px 9px;border-radius:7px}
+.ph .mg{background:#fff;color:#111;border-radius:3px 12px 12px 12px;padding:9px 11px;font-size:.8rem;line-height:1.4;max-width:94%;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.ph .qb{background:#fff;color:#0A7CFF;text-align:center;font-weight:600;font-size:.8rem;padding:9px;border-radius:11px;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.k{display:flex;justify-content:space-between;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin-bottom:10px;font-weight:600}.k b{color:var(--g2)}
+.gl strong{display:block;font-size:1rem}.gl span.s{display:block;color:var(--mu);font-size:.85rem;margin-top:3px}
+.tg2{display:inline-block;margin-top:10px;font-size:.74rem;padding:4px 11px;border-radius:999px;background:rgba(16,185,129,.18);color:var(--g2);font-weight:600}
+.strip{border-block:1px solid var(--ln);background:var(--s1);padding:20px 0}
+.strip .w{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;color:var(--mu);font-size:.9rem;font-weight:600}
+.strip .w span:first-child{color:var(--tx)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+/* cards */
+.grid{display:grid;gap:16px;margin-top:48px}.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:24px;padding:30px;transition:.35s}
+.card:hover{border-color:rgba(52,211,153,.45);transform:translateY(-4px)}
+.card p{color:var(--mu);margin-top:8px}
+.card .n{font-size:.74rem;font-weight:700;letter-spacing:.14em;color:var(--g2);margin-bottom:14px}
+.close{margin-top:34px;font-weight:800;font-size:1.3rem;text-align:center}
+/* steps */
+.alt{background:var(--s1);border-block:1px solid var(--ln)}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
+.stp{position:relative;background:var(--bg);border:1px solid var(--ln);border-radius:24px;padding:28px}
+.stp i{display:flex;width:44px;height:44px;border-radius:50%;background:var(--gr);color:#04251B;font-style:normal;font-weight:800;align-items:center;justify-content:center;margin-bottom:16px}
+.stp p{font-weight:600}
+.stp:not(:last-child)::after{content:"";position:absolute;top:50px;right:-17px;width:18px;height:2px;background:var(--g)}
+/* sim */
+.tabs{display:inline-flex;gap:6px;padding:6px;border-radius:999px;border:1px solid var(--ln);background:var(--bg);margin:34px 0 22px;flex-wrap:wrap}
+.tabs button{padding:11px 20px;border-radius:999px;font-weight:600;font-size:.9rem;color:var(--mu);transition:.25s}.tabs button.on{background:var(--gr);color:#04251B}
+.stg{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pn{background:var(--bg);border:1px solid var(--ln);border-radius:26px;padding:26px;min-height:440px}
+.pn h4{margin:0 0 16px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:700}
+.chat{display:flex;flex-direction:column;gap:10px;height:300px;overflow-y:auto;scrollbar-width:none}.chat::-webkit-scrollbar{display:none}
+.m{max-width:86%;padding:11px 15px;border-radius:16px;font-size:.92rem;line-height:1.45;animation:in .4s both}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.m.s{background:#0F3B36;border-top-left-radius:4px}.m.c{background:#1B2A45;align-self:flex-end;border-top-right-radius:4px}
+.sys{align-self:center;font-size:.78rem;color:var(--g2);border:1px dashed rgba(52,211,153,.5);padding:6px 14px;border-radius:999px;animation:in .4s both;text-align:center}
+.rp button{width:100%;margin-top:16px;padding:13px 18px;border-radius:999px;border:1.5px solid var(--g);color:var(--g2);font-weight:700;font-size:.9rem;text-align:left;animation:pu 2s infinite}
+@keyframes pu{0%{box-shadow:0 0 0 0 rgba(16,185,129,.4)}70%,100%{box-shadow:0 0 0 12px transparent}}
+.rp button:hover:not(:disabled){background:var(--g);color:#04251B}.rp button:disabled{opacity:.4;animation:none;cursor:default}
+.stl{display:grid;gap:6px;margin-bottom:16px}
+.stl li{display:flex;align-items:center;gap:12px;font-size:.92rem;color:#66758C;padding:10px 12px;border-radius:12px;transition:.4s}
+.stl li::before{content:"";width:20px;height:20px;border-radius:50%;border:1.5px solid #34425A;flex:none;transition:.4s}
+.stl li.on{color:#fff;background:rgba(16,185,129,.1)}
+.stl li.on::before{background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23052e22' stroke-width='3.5'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/70%;border-color:var(--g)}
+.al{border-radius:16px;padding:16px;background:rgba(16,185,129,.09);border:1px solid rgba(52,211,153,.4);font-size:.92rem;opacity:.2;transition:.5s}.al.on{opacity:1}.al b{display:block;margin-bottom:3px}
+.note{font-size:.8rem;color:#74839B;margin-top:20px}
+/* bento */
+.bn{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:48px}
+.bn .card{grid-column:span 2}.bn .w3{grid-column:span 3}.bn .w6{grid-column:span 6}
+.ico{width:48px;height:48px;border-radius:14px;background:rgba(16,185,129,.14);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.ico svg{width:26px;height:26px;stroke:var(--g2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px}
+.fl span{padding:7px 14px;border-radius:999px;background:var(--s2);border:1px solid var(--ln);font-size:.82rem}.fl i{font-style:normal;color:var(--g2)}
+/* get */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.ck{display:grid;gap:12px}
+.ck li{display:flex;gap:14px;align-items:center;background:var(--s1);border:1px solid var(--ln);border-radius:16px;padding:16px 20px;font-weight:600}
+.ck li::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23052e22' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/16px no-repeat}
+.who{margin-top:30px;padding:28px;border-radius:24px;background:linear-gradient(160deg,rgba(16,185,129,.12),var(--s1));border:1px solid rgba(52,211,153,.3);font-size:1.1rem;font-weight:600;line-height:1.5}
+.who small{display:block;color:var(--g2);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
+/* founder */
+.fo{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;max-width:860px;margin:44px auto 0;padding:36px;border-radius:28px;background:var(--bg);border:1px solid var(--ln)}
+.pho{width:160px;height:160px;border-radius:50%;border:2px dashed rgba(255,255,255,.25);background:var(--s2);display:flex;align-items:center;justify-content:center;color:var(--mu);font-size:.8rem;text-align:center}
+.fo p{font-size:1.15rem}.fo .fl{margin-top:18px}
+/* faq */
+.faq{max-width:820px;margin:44px auto 0}
+details{border-bottom:1px solid var(--ln)}
+summary{cursor:pointer;list-style:none;padding:22px 0;font-size:1.1rem;font-weight:700;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:1.7rem;line-height:1;color:var(--g2);transition:.3s}details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 40px 22px 0;color:var(--mu)}
+/* cta */
+.cta{text-align:center;padding:120px 0;background:radial-gradient(closest-side at 50% 50%,rgba(16,185,129,.28),transparent 70%),var(--s1);border-top:1px solid var(--ln)}
+.cta h2{margin:0 auto}.cta .lead{margin:20px auto 34px}.cta .hc{justify-content:center}
+footer{background:#050E1C;padding:48px 0 32px;color:var(--mu);font-size:.9rem;text-align:center}
+footer .wm{color:#fff;display:inline-block}footer .lk{margin:16px 0;display:flex;gap:24px;justify-content:center}footer .lk a{color:#fff;font-weight:600}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:55;background:var(--gr);color:#04251B;font-weight:800;padding:14px 22px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.4);display:none}
+@media(max-width:960px){.nl,nav .btn{display:none}.bg{display:block}.hg,.two,.stg{grid-template-columns:1fr}.stage{height:auto;display:grid;gap:14px}.gl,.ph{position:relative;inset:auto;margin:0 auto;width:100%!important;max-width:340px;animation:none}.ph{order:-1;max-width:260px}.g3,.st{grid-template-columns:1fr}.bn{grid-template-columns:1fr}.bn .card,.bn .w3,.bn .w6{grid-column:auto}.stp::after{display:none}.fab{display:inline-flex}section{padding:68px 0}.hero{padding:116px 0 56px}.pn{min-height:0}}
+@media(max-width:640px){.hc .btn{width:100%}.fo{grid-template-columns:1fr;text-align:center;justify-items:center;padding:26px}.tabs{display:grid;width:100%;border-radius:22px}.tabs button{padding:13px}.card{padding:24px}.chat{height:260px}}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px}.ba>div{padding:34px;border-radius:26px;border:1px solid var(--ln);background:var(--s1)}.ba .af{border-color:rgba(52,211,153,.45);background:linear-gradient(160deg,rgba(16,185,129,.12),var(--s1))}.ba h3{font-size:1.5rem;margin-bottom:14px}.ba li{display:flex;gap:12px;padding:13px 0;border-top:1px dashed var(--ln);color:var(--mu)}.ba .af li{color:var(--tx)}.ba li::before{content:"✕";color:#FB7185;flex:none}.ba .af li::before{content:"✓";color:var(--g2)}@media(max-width:960px){.ba{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* SaaS light theme */
+:root{color-scheme:light;--bg:#fff;--s1:#F6F8FB;--s2:#EAF0F7;--ln:#E1E7EF;--tx:#0B1F3A;--mu:#52627A;--g2:#059669;--sh:0 10px 30px rgba(11,31,58,.07)}
+nav{background:rgba(255,255,255,.85);box-shadow:var(--sh)}.mn{background:#fff;box-shadow:var(--sh)}
+.hero{background:radial-gradient(560px 460px at 84% 6%,rgba(16,185,129,.18),transparent 70%),radial-gradient(520px 420px at 4% 30%,rgba(59,130,246,.12),transparent 70%),#fff}
+.chip{background:#fff;border-color:#BFE9D8;box-shadow:var(--sh)}
+.btn.o{background:#fff;color:var(--tx);border-color:var(--ln)}.btn.o:hover{border-color:var(--g)}
+.gl{background:#fff;box-shadow:0 24px 50px rgba(11,31,58,.14);backdrop-filter:none}.gl strong{color:var(--tx)}
+.card,.ck li,.ba>div,.fo,.pn{background:#fff;box-shadow:var(--sh)}.pn{box-shadow:none}.ba .af{background:linear-gradient(160deg,#E8FAF3,#fff)}
+.strip{background:var(--s1)}.tabs{background:#fff}
+.m.s{background:#DCF8C6;color:#111}.m.c{background:var(--s2);color:var(--tx)}.sys{color:#047857}
+.stl li{color:#8A98AD}.stl li.on{color:var(--tx)}.al{color:var(--tx)}.note{color:#6B7B93}
+.fl span{background:var(--s1)}.ba li::before{color:#E11D48}
+.who{background:linear-gradient(160deg,#E8FAF3,#fff);color:var(--tx)}
+.pho{width:190px;height:190px;border:4px solid var(--g);background:#fff;overflow:hidden;padding:0;box-shadow:0 14px 34px rgba(16,185,129,.28)}.pho img{width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block}
+.cta{background:radial-gradient(closest-side at 50% 50%,rgba(16,185,129,.3),transparent 70%),#0B1F3A;color:#fff}.cta h2{color:#fff}.cta .lead{color:#B8C6DA}.cta .btn.o{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.3)}
+.card:hover{box-shadow:0 18px 40px rgba(11,31,58,.12)}
+.hero .gl.c1,.hero .gl.c3{border-color:var(--ln)}
 </style></head>
 <body>
 <div class="pb" id="pb"></div>
-<nav><a href="#top" class="wm">Booked Flow</a><div class="nl"><a href="#solutions">Solutions</a><a href="#lab">Live demo</a><a href="#calc">Calculator</a><a href="#how">How it works</a><a href="#faq">FAQ</a></div>
-<a class="btn" href="https://wa.me/919356992913?text=Hi%20Booked%20Flow%2C%20I%27d%20like%20a%20demo%20for%20my%20business." target="_blank" rel="noopener">Book now</a><button class="bg" id="bg" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></nav>
-<div class="mn" id="mn"><a href="#solutions">Solutions</a><a href="#lab">Live demo</a><a href="#calc">Calculator</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a class="btn" href="https://wa.me/919356992913?text=Hi%20Booked%20Flow%2C%20I%27d%20like%20a%20demo%20for%20my%20business." target="_blank" rel="noopener">Book now</a></div>
-<a class="btn sk" id="sk" href="https://wa.me/919356992913?text=Hi%20Booked%20Flow%2C%20I%27d%20like%20to%20book%20now." target="_blank" rel="noopener">Book now</a>
+<nav aria-label="Main"><a class="wm" href="#top">Booked Flow</a>
+<div class="nl"><a href="#how">How it works</a><a href="#demo">Live demo</a><a href="#features">Features</a><a href="#faq">FAQ</a></div>
+<a class="btn" href="https://wa.me/919356992913?text=Hi%20Sushant%2C%20I%20want%20a%20free%20demo%20of%20Booked%20Flow">Book a free demo</a>
+<button class="bg" id="bg" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></nav>
+<div class="mn" id="mn"><a href="#how">How it works</a><a href="#demo">Live demo</a><a href="#features">Features</a><a href="#faq">FAQ</a><a class="btn" href="https://wa.me/919356992913?text=Hi%20Sushant%2C%20I%20want%20a%20free%20demo%20of%20Booked%20Flow">Book a free demo</a></div>
 
-<header class="hero" id="top"><div class="photo" style="--img:url(images/hero.jpg)"></div><div class="mesh"></div><div class="grid"></div><div class="w hg">
-<div><span class="chip"><i></i>Automation for Indian Manufacturers &amp; Distributors</span>
-<h1>Your software knows. <span class="gt ser">Booked Flow acts.</span></h1>
-<p class="lead">The action layer on top of Tally and your existing tools. We follow up on quotations, chase overdue payments and catch missed inquiries, until the money is in.</p>
-<div class="hc"><a class="btn" href="https://wa.me/919356992913?text=Hi%20Booked%20Flow%2C%20I%27d%20like%20to%20book%20now." target="_blank" rel="noopener">Book now</a><a class="btn o" href="#lab">Watch it work</a><a class="btn o" href="#calc">See what you're losing</a></div></div>
-<div class="stage" id="stage">
-<div class="card c1"><div class="ch"><span>Receivables</span><span class="grn">● live</span></div>
-<div class="ring"><svg viewBox="0 0 100 100"><defs><linearGradient id="gg"><stop offset="0" stop-color="#ff6a3d"/><stop offset="1" stop-color="#ffb347"/></linearGradient></defs><circle class="tr" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42"/></svg><div><div class="big">₹42.7L<small> outstanding</small></div><small class="red">₹8.2L overdue</small></div></div>
-<div class="ln"><span>ABC Industries</span><b class="red">₹4.8L · 5 days</b></div><div class="ln"><span>Sharma Traders</span><b>₹2.1L · due Fri</b></div></div>
-<div class="card c2"><div class="ch"><span>WhatsApp</span><span>Quotation #1042</span></div><div class="bub a">Following up on your quotation of ₹3.2L. Any questions?</div><div class="bub b">Can you do a better price on 500+ units?</div><span class="tag2">Needs discount → salesperson notified</span></div>
-<div class="card c3"><div class="ch"><span>Owner alert</span><span class="red">● 1 new</span></div><b>ABC Industries · ₹4.8L</b><p style="color:var(--mu);font-size:13.5px;margin-top:4px">Promised Friday. Payment not received. Escalation required.</p></div>
+<main>
+<header class="hero" id="top"><div class="w hg">
+<div><span class="chip"><i></i>WhatsApp lead response for real estate developers</span>
+<h1>Stop losing the leads <span class="gt">you paid for.</span></h1>
+<p class="lead">When someone fills your Facebook form, Booked Flow replies on WhatsApp in seconds, sends the lead to the right sales person, and follows up automatically.</p>
+<div class="hc"><a class="btn" href="https://wa.me/919356992913?text=Hi%20Sushant%2C%20I%20want%20a%20free%20demo%20of%20Booked%20Flow">Book a free demo</a><a class="btn o" href="#how">See how it works</a></div>
+<p class="small">Built for real estate developers, brokers and channel partners in India.</p></div>
+<div class="stage" role="img" aria-label="Sample screens: a new lead card, an automatic WhatsApp reply to Rahul with Site Visit and Get Details buttons, and a sales alert">
+<div class="gl c1"><div class="k"><span>New lead</span><b>● Facebook form</b></div><strong>Rahul · Sunrise Heights</strong><span class="s">Wants details about 2 BHK</span><span class="tg2">WhatsApp reply sent</span></div>
+<div class="ph"><div class="scr"><div class="hd">Sunrise Heights<small>Business account</small></div><div class="bd"><span class="tg">Today</span><div class="mg">Hi Rahul, thanks for your interest in Sunrise Heights. Would you like to visit the site?</div><div class="qb">Site Visit</div><div class="qb">Get Details</div></div></div></div>
+<div class="gl c3"><div class="k"><span>Sales alert</span><b>● Sent</b></div><strong>Assigned to Priya</strong><span class="s">Rahul · Site Visit · Call now</span><span class="tg2">Saved in your tracker</span></div>
 </div></div></header>
 
-<div class="mq"><div class="mt" id="mt"></div></div>
+<div class="strip"><div class="w"><span>Works with</span><span>Facebook Lead Ads</span><span>Instagram Lead Ads</span><span>WhatsApp Business</span><span>Google Sheets</span></div></div>
 
-<section id="solutions"><div class="w">
-<div class="rv"><span class="eye">What we build</span><h2>Your team doesn't forget. <span class="gt ser">They just get busy.</span></h2><p class="lead">Tally can show ₹38L outstanding across 47 customers. The gap is who calls, who follows up tomorrow and who remembers Friday.</p></div>
+<section id="problem"><div class="w">
+<div class="ctr rv"><span class="eye">The problem</span><h2>You pay for every lead. <span class="gt">Most go cold.</span></h2></div>
+<div class="grid g3 rv">
+<div class="card"><div class="n">01</div><h3>Late replies</h3><p>A lead fills your form at 9 PM. Someone calls the next afternoon. By then they have moved on.</p></div>
+<div class="card"><div class="n">02</div><h3>No clear owner</h3><p>Leads sit in a sheet. Everyone thinks someone else will call.</p></div>
+<div class="card"><div class="n">03</div><h3>No visibility</h3><p>You do not know how many leads came in, who called them, or who is interested.</p></div></div>
+<p class="close rv">Every missed lead is ad money wasted.</p></div></section>
+
+<section id="change"><div class="w"><div class="ctr rv"><span class="eye">Before and after</span><h2>Same team. <span class="gt">Nothing slips.</span></h2></div><div class="ba rv"><div><h3>Today</h3><ul><li>Leads wait hours for a reply.</li><li>Leads sit in a sheet with no owner.</li><li>Follow-up depends on someone remembering.</li><li>You have to guess what is happening.</li></ul></div><div class="af"><h3>With Booked Flow</h3><ul><li>Every lead gets a WhatsApp reply in seconds.</li><li>Every lead goes to a named sales person.</li><li>Missed calls get an automatic follow-up.</li><li>Every lead and tap is saved in one place.</li></ul></div></div></div></section>
+
+<section class="alt" id="how"><div class="w">
+<div class="ctr rv"><span class="eye">How it works</span><h2>From form to follow-up. <span class="gt">No gaps.</span></h2></div>
+<div class="st rv">
+<div class="stp"><i>1</i><p>A lead fills your Facebook or Instagram form.</p></div>
+<div class="stp"><i>2</i><p>They get an instant WhatsApp reply with options like “Site Visit”.</p></div>
+<div class="stp"><i>3</i><p>A sales person gets the lead and an alert on WhatsApp.</p></div>
+<div class="stp"><i>4</i><p>If nobody responds, a follow-up goes out. Everything is saved.</p></div></div></div></section>
+
+<section id="demo"><div class="w">
+<div class="rv"><span class="eye">Live demo</span><h2>Pick a step. <span class="gt">Watch it happen.</span></h2></div>
+<div class="tabs" id="tabs" role="tablist"><button class="on" data-k="a">Instant reply</button><button data-k="b">Lead sharing</button><button data-k="c">Follow-up</button></div>
+<div class="stg"><div class="pn"><h4>On WhatsApp</h4><div class="chat" id="chat" aria-live="polite"></div><div class="rp"><button id="next"></button></div></div>
+<div class="pn"><h4>Running in the background</h4><ul class="stl" id="stl"></ul><div class="al" id="al"></div></div></div>
+<p class="note">Sample simulation with made-up names. Your wording, rules and project details are set with you.</p></div></section>
+
+<section class="alt" id="features"><div class="w">
+<div class="ctr rv"><span class="eye">Features</span><h2>Everything your leads need. <span class="gt">Nothing they don’t.</span></h2></div>
 <div class="bn rv">
-<div class="bc b1"><div class="n">01 · REVENUE</div><h3>Quotation follow-up</h3><p>Every quotation gets a timed follow-up. Replies are sorted into interested, needs discount, call Friday or lost.</p>
-<div class="fl"><span>Quotation sent</span><i>→</i><span>Wait 2 days</span><i>→</i><span>WhatsApp / email</span><i>→</i><span>Classify reply</span><i>→</i><span>Salesperson notified</span></div></div>
-<div class="bc b2"><div class="n">02 · CASH</div><h3>Receivables</h3><p>Reminders before, on and after the due date. Promise-to-pay dates tracked.</p>
-<div class="bar"><i style="width:48%;background:var(--gr)"></i><i style="width:28%;background:var(--am)"></i><i style="width:24%;background:var(--rd)"></i></div><div class="lg"><span>Current</span><span>Due</span><span>Overdue</span></div></div>
-<div class="bc b3"><div class="n">03 · SPEED</div><h3>Missed inquiries</h3><p>No reply in hours? Your team is alerted and the customer gets a holding response.</p><div class="tm" id="tm">5:12</div></div>
-<div class="bc b4"><div class="n">04 · CLARITY</div><h3>Owner's daily summary</h3><p>One evening message: quotations, orders, outstanding, overdue, and the few things that need attention tomorrow. No new dashboard to log into.</p>
-<div class="fl"><span>14 quotations · ₹8.4L</span><span>6 orders · ₹3.1L</span><span>₹8.2L overdue</span><span>3 inquiries unanswered</span></div></div>
+<div class="card w3"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Instant WhatsApp reply</h3><p>Leads hear from you in seconds, while they are still interested.</p><div class="fl"><span>Form filled</span><i>→</i><span>WhatsApp reply</span><i>→</i><span>Button tap saved</span></div></div>
+<div class="card w3"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 5a3.5 3.5 0 010 6.5M18 14.3c2 .7 3.5 2.5 3.5 5.7"/></svg></div><h3>Fair lead sharing</h3><p>Leads go to your sales team in turns, and each person gets an instant alert.</p><div class="fl"><span>Lead 1 → Priya</span><span>Lead 2 → Amit</span><span>Lead 3 → Neha</span></div></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 11-2.4-5.7"/><path d="M20 4v5h-5"/></svg></div><h3>Automatic follow-up</h3><p>If the first call is missed, the lead is not forgotten.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Clear tracking</h3><p>Every lead and every button tap is saved in one place, so you can see what is happening.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5l4 4M3 21l4.5-1 11-11a2.8 2.8 0 00-4-4l-11 11z"/></svg></div><h3>Custom automation</h3><p>Need something different? We build it around how your team works.</p></div>
+<div class="card w6"><h3>Custom automation examples</h3><div class="fl"><span>Site-visit reminders</span><span>Booking confirmations</span><span>Payment reminders</span><span>Brochures sent automatically</span><span>Reports to the owner on WhatsApp</span></div></div>
 </div></div></section>
 
-<section style="padding-top:0"><div class="w"><div class="phd rv"><div><span class="eye">Made for your business</span><h2>Built for the way your business <span class="gt ser">actually runs.</span></h2></div><div class="pa"><button id="pcl" aria-label="Previous">&#8249;</button><button id="pcr" aria-label="Next">&#8250;</button></div></div>
-<div class="pc rv" id="pcs">
-<div class="pk" style="--img:url(images/quote.jpg);--k:#4f7cff"><i>01</i><div class="art"><div class="mc a1"><b>Quotation #1042</b><small>₹3.2L · Sharma Traders</small><div class="sl"></div><div class="sl s"></div><span class="mchip">Follow-up in 2 days</span></div><div class="mc a2"><small>Customer replied</small><b>Can you do better on 500+ units?</b><span class="mchip">Team notified</span></div></div><h3>Quotation follow-up</h3><p>Every quote gets chased, politely.</p></div>
-<div class="pk" style="--img:url(images/receivables.jpg);--k:#22d3ee"><i>02</i><div class="art"><div class="mc a1"><b>Invoice INV-2207</b><small>₹4.8L · ABC Industries</small><div class="pbar"><span></span></div><span class="mchip">5 days overdue</span></div><div class="mc a2"><small>Customer promised</small><b>Payment on Friday</b><span class="mchip">Reminder set</span></div></div><h3>Receivables</h3><p>Payments tracked until they arrive.</p></div>
-<div class="pk" style="--img:url(images/inquiries.jpg);--k:#a78bfa"><i>03</i><div class="art"><div class="mc a1"><small>New inquiry</small><b>Price for 100 pieces?</b><div class="sl"></div><span class="mchip">Waiting 5h 12m</span></div><div class="mc a2"><small>No reply from sales</small><b>Holding reply sent</b><span class="mchip">Team alerted</span></div></div><h3>Missed inquiries</h3><p>Fast replies win orders.</p></div>
-<div class="pk" style="--img:url(images/owner.jpg);--k:#34d399"><i>04</i><div class="art"><div class="mc a1"><b>Today's summary</b><small>Overdue ₹8.2L</small><div class="sl"></div><small>Received ₹3.6L</small><div class="sl s"></div><span class="mchip">6 new orders</span></div><div class="mc a2"><small>Needs attention</small><b>3 inquiries unanswered</b><span class="mchip">Sent 8:00 PM</span></div></div><h3>Owner's summary</h3><p>One message every evening.</p></div>
-</div></div></section>
-<section style="padding-top:0"><div class="w"><div class="rv"><span class="eye">Before and after</span><h2>Same team. <span class="gt ser">Nothing slips.</span></h2></div>
-<div class="ba rv"><div><h3>Today</h3><ul><li>Quotation goes out. "I'll follow up later." Then it's forgotten.</li><li>Customer says "I'll pay Friday." Nobody remembers Friday.</li><li>An inquiry sits for 5 hours before anyone replies.</li><li>The owner asks what's pending and staff dig through Tally.</li></ul></div>
-<div class="af"><h3>With Booked Flow</h3><ul><li>Every quotation gets a timed follow-up and a sorted reply.</li><li>Every promise to pay becomes a task on the promised date.</li><li>Slow inquiries alert your team and get a holding reply.</li><li>The owner gets one evening message with what needs attention.</li></ul></div></div></div></section>
-<section class="lab" id="lab"><div class="w"><div class="rv"><span class="eye">Live simulation</span><h2>Pick a problem. <span class="gt ser">Watch it handled.</span></h2></div>
-<div class="tabs" id="tabs"><button class="on" data-k="q">Quotation follow-up</button><button data-k="r">Receivables</button><button data-k="i">Missed inquiry</button></div>
-<div class="stg"><div class="pn"><h4>Customer on WhatsApp</h4><div class="chat" id="chat"></div><div class="rp"><button id="next"></button></div></div>
-<div class="pn"><h4>Running in the background</h4><ul class="steps" id="steps"></ul><div class="alert" id="alert"></div></div></div>
-<p class="note">Illustrative simulation with sample data. Rules, wording and escalation are set around your business.</p></div></section>
+<section id="get"><div class="w two">
+<div class="rv"><span class="eye">What you get</span><h2>A simple setup. <span class="gt">Fully done for you.</span></h2>
+<div class="who"><small>Who it’s for</small>Made for developers, brokers and channel partners who run Facebook or Instagram lead ads and have a sales team of 2 to 20 people.</div></div>
+<ul class="ck rv"><li>Connection to your Facebook lead form</li><li>WhatsApp reply flow with your project details</li><li>Lead sharing for your sales team</li><li>Lead tracking sheet or dashboard</li><li>Support after launch</li></ul></div></section>
 
-<section id="calc"><div class="w"><div class="rv"><span class="eye">Money check</span><h2>How much money is <span class="gt ser">slipping away?</span></h2><p class="lead">Move the 4 sliders to match your business. You'll see roughly how much more you could earn when no quotation or payment is forgotten. A rough illustration, not a promise.</p></div>
-<div class="cg rv"><div class="ctl">
-<div><label>Quotations you send each month <b id="v1"></b></label><input type="range" id="s1" min="10" max="300" step="5" value="60"></div>
-<div><label>Value of one quotation <b id="v2"></b></label><input type="range" id="s2" min="0.5" max="20" step="0.5" value="2"></div>
-<div><label>Extra orders won by following up <b id="v3"></b></label><input type="range" id="s3" min="1" max="10" step="1" value="3"></div>
-<div><label>Money customers still owe you <b id="v4"></b></label><input type="range" id="s4" min="5" max="200" step="5" value="40"></div></div>
-<div class="out"><span>Extra sales you could win each year</span><div class="big gt" id="o1">₹0</div><p id="o2"></p><hr><span>Money we'd help you collect on time</span><div class="big gt" id="o3" style="font-size:48px">₹0</div><p>Customers get reminded before and after the due date, so you don't have to chase them.</p></div></div></div></section>
+<section class="alt" id="founder"><div class="w">
+<div class="ctr rv"><span class="eye">About the founder</span><h2>A real person <span class="gt">behind your setup.</span></h2></div>
+<div class="fo rv"><div class="pho"><img src="data:image/jpeg;base64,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" alt="Sushant Jadhao, founder of Booked Flow" width="190" height="190"></div>
+<div><p>Hi, I’m Sushant Jadhao. I build automation for businesses to make their work faster and to help stop losing money to manual, repetitive tasks. I will personally set up and support every project.</p><div class="fl"><span>Personal setup</span><span>Support after launch</span><span>Custom automation</span></div></div></div></div></section>
 
-<section style="padding-top:0"><div class="w ow"><div class="rv"><span class="eye">Owner's view</span><h2>Know what needs <span class="gt ser">you.</span></h2><p class="lead">The owner doesn't need another dashboard. Each evening you see what came in, what's stuck and what to decide tomorrow.</p></div>
-<div class="ph rv"><div><h4>Today's summary</h4><div class="ln"><span>Quotations</span><b>14 · ₹8.4L</b></div><div class="ln"><span>New orders</span><b>6 · ₹3.1L</b></div><div class="ln"><span>Outstanding</span><b>₹42.7L</b></div><div class="ln"><span>Overdue</span><b class="red">₹8.2L</b></div><div class="ln"><span>Received</span><b class="grn">₹3.6L</b></div>
-<div class="att"><b>Needs attention</b><span>₹2.1L overdue · ABC</span><span>₹1.4L quote · silent 6 days</span><span>3 inquiries unanswered</span></div></div></div></div></section>
+<section id="faq"><div class="w">
+<div class="ctr rv"><span class="eye">FAQ</span><h2>Straight answers.</h2></div>
+<div class="faq rv">
+<details><summary>How long does setup take?</summary><p>Usually a few days after we get your form access and project details.</p></details>
+<details><summary>Do I need to change my ads?</summary><p>No. We connect to your existing Facebook lead forms.</p></details>
+<details><summary>Is this official WhatsApp?</summary><p>Yes. We use the official WhatsApp Business platform.</p></details>
+<details><summary>Will my sales team need training?</summary><p>No. They just receive a WhatsApp message with the lead’s details.</p></details>
+<details><summary>Do you promise more sales?</summary><p>No one can honestly promise that. We make sure every lead gets a quick reply and is tracked, so your team has the best chance to close.</p></details>
+<details><summary>Can you build something specific for my business?</summary><p>Yes. Tell us your problem and we will build a custom automation for it.</p></details></div></div></section>
 
-<section id="how" class="lab"><div class="w"><div class="rv"><span class="eye">How it works</span><h2>One workflow first. <span class="gt ser">Then more.</span></h2></div>
-<div class="hw rv"><div><i class="gt">1</i><h3>Pick the leak</h3><p>Quotations, receivables or inquiries. We start where money slips most.</p></div><div><i class="gt">2</i><h3>Connect what you use</h3><p>Tally, Excel, WhatsApp, email and CRM where available. Nothing is replaced.</p></div><div><i class="gt">3</i><h3>Follow-up runs itself</h3><p>Customers get reminders. You see replies, promises and escalations.</p></div></div>
-<div class="who rv"><span>Small manufacturers</span><span>Distributors</span><span>Wholesalers</span><span>Trading companies</span><span>Industrial suppliers</span></div></div></section>
+<div class="cta"><div class="w rv"><h2>See it work with <span class="gt">your own lead form.</span></h2><p class="lead">Book a free demo. We will show you the whole flow in 15 minutes.</p>
+<div class="hc"><a class="btn" href="https://wa.me/919356992913?text=Hi%20Sushant%2C%20I%20want%20a%20free%20demo%20of%20Booked%20Flow">Book a free demo</a><a class="btn o" href="tel:+919356992913">Call +91 93569 92913</a></div></div></div>
+</main>
 
-<section id="faq"><div class="w"><h2 style="margin-bottom:40px">Straight answers.</h2>
-<details><summary>We already use Tally. Why this?</summary><p>Tally records who owes you and what you quoted. Booked Flow acts on it: reminders, replies, promise dates and escalations.</p></details>
-<details><summary>Does the customer talk to a bot?</summary><p>Messages follow rules you approve. Replies are classified and your team steps in wherever judgment is needed.</p></details>
-<details><summary>Can we control the tone?</summary><p>Yes. Wording and timing are set with you, from friendly to firm, so key relationships are handled your way.</p></details>
-<details><summary>Which tools can it connect to?</summary><p>Usually Tally, spreadsheets, WhatsApp, email and CRMs. We confirm what's possible with your setup before you commit.</p></details>
-<details><summary>Where do we start?</summary><p>With one workflow, typically quotation follow-up or receivables, then we expand.</p></details></div></section>
+<footer><div class="w"><span class="wm">Booked Flow</span><p>Faster replies. Fewer lost leads.</p>
+<div class="lk"><a href="https://wa.me/919356992913?text=Hi%20Sushant%2C%20I%20want%20a%20free%20demo%20of%20Booked%20Flow">WhatsApp</a><a href="tel:+919356992913">Call us</a></div>
+<p>© 2026 Booked Flow. Founder: Sushant Jadhao.</p></div></footer>
+<a class="fab" href="https://wa.me/919356992913?text=Hi%20Sushant%2C%20I%20want%20a%20free%20demo%20of%20Booked%20Flow" aria-label="Chat with us on WhatsApp">WhatsApp us</a>
 
-<div class="cta" style="--img:url(images/cta.jpg)"><div class="w"><h2>How many quotes never got a <span class="gt ser">real</span> follow-up?</h2><p class="lead">Tell us what your team still follows up by hand. We'll show you what can run on its own.</p><a class="btn" href="https://wa.me/919356992913?text=Hi%20Booked%20Flow%2C%20I%27d%20like%20to%20book%20now." target="_blank" rel="noopener">Book now</a></div></div>
-
-<footer><div class="w"><div class="ft"><div><div class="wm">Booked Flow</div><p style="margin-top:10px;max-width:300px">Automation for Indian Manufacturers &amp; Distributors.</p><p style="margin-top:12px;color:var(--tx)">Founder: Sushant Jadhao</p></div><div><a href="mailto:contact@bookedflow.net">contact@bookedflow.net</a><a href="tel:+919356992913">+91 93569 92913</a><a href="https://wa.me/919356992913" target="_blank" rel="noopener">WhatsApp</a></div></div><div class="fb"><span>&copy; 2026 Booked Flow. All rights reserved.</span><span>bookedflow.net</span></div></div></footer>
-
-<a class="fab" id="fab" href="https://wa.me/919356992913?text=Hi%20Booked%20Flow%2C%20I%27d%20like%20to%20know%20more." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.5z"/></svg></a>
 <script>
 (function(){
 var $=function(s){return document.querySelector(s)};
 var pb=$("#pb");function sc(){var h=document.documentElement.scrollHeight-innerHeight;pb.style.transform="scaleX("+(h>0?scrollY/h:0)+")"}addEventListener("scroll",sc,{passive:true});sc();
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15});
-document.querySelectorAll(".rv").forEach(function(e){io.observe(e)});
-var w=["Tally","WhatsApp","Excel","Email","Google Sheets","CRM","Quotations","Receivables","Inquiries","Daily summary"],h="";w.concat(w).forEach(function(x){h+="<span>"+x+"</span>"});$("#mt").innerHTML=h;
-document.querySelectorAll(".bc").forEach(function(c){c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect();c.style.setProperty("--x",e.clientX-r.left+"px");c.style.setProperty("--y",e.clientY-r.top+"px")})});
-var st=$("#stage");if(matchMedia("(pointer:fine)").matches)document.addEventListener("pointermove",function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;st.style.transform="rotateY("+x*8+"deg) rotateX("+-y*6+"deg)"});
-var sec=5*3600+12*60;setInterval(function(){sec++;var m=Math.floor(sec/60);$("#tm").textContent=Math.floor(m/60)+":"+("0"+(m%60)).slice(-2)},1000);
-/* calculator */
-function L(v){return v>=100?"₹"+(v/100).toFixed(2).replace(/\.?0+$/,"")+" Cr":"₹"+(Math.round(v*10)/10)+"L"}
-function calc(){var q=+$("#s1").value,v=+$("#s2").value,p=+$("#s3").value,o=+$("#s4").value;
-$("#v1").textContent=q;$("#v2").textContent=L(v);$("#v3").textContent=p+" in 100";$("#v4").textContent=L(o);
-var y=q*v*p/100*12;$("#o1").textContent=L(y);$("#o2").textContent="If following up in time turns just "+p+" of every 100 quotations into an order.";$("#o3").textContent=L(o)}
-["s1","s2","s3","s4"].forEach(function(i){$("#"+i).addEventListener("input",calc)});calc();
-/* simulation */
+var rv=document.querySelectorAll(".rv");
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});rv.forEach(function(e){io.observe(e)})}else rv.forEach(function(e){e.classList.add("in")});
+var nv=$("nav"),mn=$("#mn"),bg=$("#bg");
+function cm(o){nv.classList.toggle("open",o);mn.classList.toggle("on",o);bg.setAttribute("aria-expanded",o)}
+bg.onclick=function(){cm(!mn.classList.contains("on"))};mn.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){cm(false)})});
 var S={
-q:{steps:["Quotation created","2-day wait elapsed","WhatsApp follow-up sent","Reply classified","Salesperson notified"],
-m:[["s","Hello! Following up on quotation #1042 (₹3.2L). Any questions we can answer?"],["c","Price is a bit high. Can you do better on 500+ units?"],["sys","Classified: needs discount"],["s","Understood. Our sales team will call you shortly with a revised offer."]],
-b:["Quotation goes out, wait 2 days","Customer replies","Continue","Continue"],a:"Sharma Traders needs a discount on quotation #1042 (₹3.2L). Call today.",on:[[0,1,2],[3],[3,4],[4]]},
-r:{steps:["Invoice past due date","Reminder sent","Promise to pay recorded","Follow-up on promised date","Escalated to owner"],
-m:[["s","Reminder: invoice INV-2207 for ₹4.8L was due 5 days ago. When can we expect payment?"],["c","Will pay on Friday."],["sys","Promise recorded: ₹4.8L · Friday"],["s","Thank you. We'll check in on Friday."],["sys","Friday · no payment found → escalated"]],
-b:["Invoice goes overdue","Customer replies","Continue","Continue","Skip to Friday"],a:"ABC Industries · ₹4.8L overdue. Promised Friday, not received. Escalation required.",on:[[0,1],[2],[2],[3],[4]]},
-i:{steps:["Inquiry received","Response timer running","5 hours, no reply","Holding reply sent","Salesperson alerted"],
-m:[["c","Price for 100 pieces?"],["sys","Timer started · no reply from sales"],["sys","5 hours · inquiry unhandled"],["s","Thanks for your inquiry. Our sales team will get back to you shortly."]],
-b:["Customer sends inquiry","Continue","Skip ahead 5 hours","Continue"],a:"Unanswered inquiry: 100 pieces. Customer waiting 5 hours. Reply now.",on:[[0],[1],[2],[3,4]]}};
-var key="q",pos=0,busy=false,tm=[],chat=$("#chat"),steps=$("#steps"),al=$("#alert"),nx=$("#next");
-function add(m){var d=document.createElement("div");if(m[0]==="sys"){d.className="sys"}else{d.className="m "+m[0]}d.textContent=m[1];chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
-function load(k){tm.forEach(clearTimeout);tm=[];key=k;pos=0;busy=false;chat.innerHTML="";al.className="alert";al.textContent="";steps.innerHTML="";
-S[k].steps.forEach(function(t){var li=document.createElement("li");li.textContent=t;steps.appendChild(li)});
+a:{steps:["Lead fills your form","WhatsApp reply sent","Lead taps a button","Answer saved with the lead"],
+m:[["s","Hi Rahul, thanks for your interest in Sunrise Heights. Would you like to visit the site?"],["c","Site Visit"],["s","Great! Which day suits you, Saturday or Sunday?"]],
+b:["Rahul fills your Facebook form","Rahul taps “Site Visit”","Continue"],on:[[0,1],[2],[3]],a:"Saved: Rahul, Sunrise Heights, wants a site visit."},
+b:{steps:["New lead comes in","Next sales person picked","Alert sent on WhatsApp","Lead saved with its owner"],
+m:[["sys","New lead: Rahul, Sunrise Heights"],["sys","Assigned to Priya. It is her turn."],["s","New lead for you: Rahul, Sunrise Heights, wants a site visit. Please call now."]],
+b:["A new lead arrives","Pick the sales person","Send the alert"],on:[[0],[1],[2,3]],a:"Leads go to your team in turns. Everyone gets a fair share."},
+c:{steps:["Lead is given to a sales person","Nobody calls in time","Reminder sent to sales person","Follow-up sent to the lead"],
+m:[["sys","Lead assigned to Priya"],["sys","No call logged in time"],["s","Reminder: Rahul is still waiting for a call."],["s","Hi Rahul, we tried to reach you about Sunrise Heights. When is a good time to talk?"]],
+b:["A lead is assigned","Skip ahead: nobody calls","Send the reminder","Send the follow-up"],on:[[0],[1],[2],[3]],a:"The lead is not forgotten. Every step is saved."}};
+var key="a",pos=0,busy=false,tm=[],chat=$("#chat"),stl=$("#stl"),al=$("#al"),nx=$("#next");
+function load(k){tm.forEach(clearTimeout);tm=[];key=k;pos=0;busy=false;chat.innerHTML="";al.className="al";al.textContent="";stl.innerHTML="";
+S[k].steps.forEach(function(t){var li=document.createElement("li");li.textContent=t;stl.appendChild(li)});
 document.querySelectorAll("#tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.k===k)});upd()}
-function upd(){var s=S[key];if(pos>=s.m.length){nx.textContent="Replay simulation";nx.disabled=false;nx.onclick=function(){load(key)};return}
-nx.disabled=busy;nx.textContent=s.b[Math.min(pos,s.b.length-1)];nx.onclick=go}
-function go(){var s=S[key];if(busy||pos>=s.m.length)return;busy=true;upd();add(s.m[pos]);
-(s.on[pos]||[]).forEach(function(i,n){tm.push(setTimeout(function(){steps.children[i].classList.add("on")},n*400))});
-tm.push(setTimeout(function(){pos++;busy=false;if(pos>=s.m.length){al.innerHTML="<b>Notification to your team</b>";al.appendChild(document.createTextNode(s.a));al.classList.add("on")}upd()},900))}
-document.querySelectorAll("#tabs button").forEach(function(b){b.onclick=function(){load(b.dataset.k)}});load("q");
-var nv=document.querySelector("nav"),mn=$("#mn"),bgb=$("#bg"),sk=$("#sk"),hid=false;
-function cm(o){nv.classList.toggle("open",o);mn.classList.toggle("on",o);bgb.setAttribute("aria-expanded",o)}
-bgb.onclick=function(){cm(!mn.classList.contains("on"))};
-mn.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){cm(false)})});
-var pcs=$("#pcs");$("#pcl").onclick=function(){pcs.scrollBy({left:-440,behavior:"smooth"})};$("#pcr").onclick=function(){pcs.scrollBy({left:440,behavior:"smooth"})};
-var fb=$("#fab");
-function sks(){var on=scrollY>500&&!hid;sk.classList.toggle("on",on);fb.classList.toggle("up",on);fb.classList.toggle("hide",hid&&innerWidth<=960)}
-addEventListener("scroll",sks,{passive:true});
-var ob=new IntersectionObserver(function(es){es.forEach(function(e){e.target._v=e.isIntersecting});hid=["#lab","#calc",".cta"].some(function(s){return $(s)._v});sks()},{threshold:.05});
-["#lab","#calc",".cta"].forEach(function(s){ob.observe($(s))});
+function upd(){var s=S[key];if(pos>=s.m.length){nx.textContent="Replay";nx.disabled=false;nx.onclick=function(){load(key)};return}
+nx.disabled=busy;nx.textContent=s.b[pos];nx.onclick=go}
+function go(){var s=S[key];if(busy||pos>=s.m.length)return;busy=true;upd();var m=s.m[pos],d=document.createElement("div");d.className=m[0]==="sys"?"sys":"m "+m[0];d.textContent=m[1];chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
+(s.on[pos]||[]).forEach(function(i,n){tm.push(setTimeout(function(){stl.children[i].classList.add("on")},n*350))});
+tm.push(setTimeout(function(){pos++;busy=false;if(pos>=s.m.length){al.innerHTML="<b>Done</b>";al.appendChild(document.createTextNode(s.a));al.classList.add("on")}upd()},800))}
+document.querySelectorAll("#tabs button").forEach(function(b){b.onclick=function(){load(b.dataset.k)}});load("a");
 })();
 </script>
 </body></html>
